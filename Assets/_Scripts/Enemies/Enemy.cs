@@ -1,0 +1,76 @@
+using UnityEngine;
+using DependencyInjection;
+
+public class Enemy : MonoBehaviour, IProjectileTarget
+{
+    [Inject]
+    private Transform _playerTransform;
+
+    [Inject]
+    private EnemySpawner _enemySpawner;
+
+    [SerializeField]
+    private Transform _visual;
+
+    [SerializeField]
+    private EnemyStats _stats;
+
+    private float MoveSpeed => _stats.MoveSpeed;
+
+    private int _hp;
+
+
+    private Vector3 DirectionToPlayer()
+    {
+        return (_playerTransform.position - transform.position).normalized;
+    }
+
+
+    private void Start()
+    {
+        _hp = _stats.Health;
+    }
+
+
+    private void Update()
+    {
+        Vector3 lookAtPosition = new(_playerTransform.position.x, 0.5f, _playerTransform.position.z);
+        _visual.LookAt(lookAtPosition);
+        transform.Translate(Time.deltaTime * MoveSpeed * DirectionToPlayer());
+    }
+
+
+    public void DestroyEnemy()
+    {
+        _hp = _stats.Health;
+        _enemySpawner.ReturnEnemyToPool(this);
+    }
+
+
+    public void OnProjectileHit(Projectile projectile)
+    {
+        TakeDamage(projectile.Damage);
+    }
+
+
+    private void TakeDamage(int amount)
+    {
+        _hp -= amount;
+
+        if (_hp <= 0)
+        {
+            DestroyEnemy();
+            return;
+        }
+
+        TakeKnockback();
+    }
+
+
+    private void TakeKnockback()
+    {
+        Vector3 knockbackDirection = -DirectionToPlayer();
+        float knockbackDistance = 1f;
+        transform.Translate(knockbackDirection * knockbackDistance, Space.World);
+    }
+}

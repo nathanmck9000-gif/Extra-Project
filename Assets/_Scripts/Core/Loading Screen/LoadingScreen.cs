@@ -1,0 +1,31 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class LoadingScreen : MonoBehaviour
+{
+    [SerializeField] private Slider _loadingBarSlider;
+
+
+    public void Show()
+    {
+        gameObject.SetActive(true);
+    }
+
+
+    public void SetLoadingBarPercent(float percent)
+    {
+        _loadingBarSlider.value = percent;
+    }
+
+
+    public void Hide()
+    {
+        gameObject.SetActive(false);
+    }
+
+
+    public void Destroy()
+    {
+        Destroy(gameObject);
+    }
+}
