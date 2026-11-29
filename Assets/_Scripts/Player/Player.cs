@@ -11,9 +11,6 @@ public class Player : MonoBehaviour
     [Inject]
     private List<Enemy> _activeEnemies;
 
-    [SerializeField]
-    private Projectile _projectilePrefab;
-
 
     public void SubscribeToInputEvents()
     {

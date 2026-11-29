@@ -26,6 +26,6 @@ public class LoadingScreen : MonoBehaviour
 
     public void Destroy()
     {
-        Destroy(gameObject);
+        Destroy(this);
     }
 }

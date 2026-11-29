@@ -4,7 +4,7 @@ public abstract class Projectile : MonoBehaviour
 {
     [SerializeField] private ProjectileStats _stats;
 
-    public float _selfDestructTime;
+    protected float _selfDestructTime;
 
     private float MoveSpeed => _stats.MoveSpeed;
     public int Damage => _stats.Damage;

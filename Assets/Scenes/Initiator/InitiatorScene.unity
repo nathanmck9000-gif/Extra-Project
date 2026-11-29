@@ -152,7 +152,7 @@ MonoBehaviour:
   _enemyPrefab: {fileID: 7525271643272449714, guid: 099960b3eff50374994b85243a84f642, type: 3}
   _enemySpawnIndicatorPrefab: {fileID: 6766011107010601557, guid: fc94b10f32ba29447ada230c390ac704, type: 3}
   _loadingScreenPrefab: {fileID: 2411418968017537735, guid: 3a908942bccefb74e9f84dd4967a6313, type: 3}
-  _projectilePrefab: {fileID: 0}
+  _basicProjectilePrefab: {fileID: 5465591850971790730, guid: 16cbfb939b3a74d49b718fc3d1c62032, type: 3}
   _enemySpawnerPrefab: {fileID: 9133166077754263893, guid: 5fc202798be2a86469a1ec7037d4f164, type: 3}
   _levelManagerPrefab: {fileID: 441218044065495441, guid: 9417e053029b35f4682272f2fea0a6f2, type: 3}
   _pauseMenuScreenPrefab: {fileID: 5311419905758007973, guid: 3a924c53d56601c46aa7cb671baa7641, type: 3}

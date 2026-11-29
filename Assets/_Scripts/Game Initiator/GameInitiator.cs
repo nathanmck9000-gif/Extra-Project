@@ -19,7 +19,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     [SerializeField] private LoadingScreen _loadingScreenPrefab;
     private LoadingScreen _loadingScreen;
 
-    [SerializeField] private Projectile _projectilePrefab;
+    [SerializeField] private Projectile _basicProjectilePrefab;
 
     [SerializeField] private EnemySpawner _enemySpawnerPrefab;
     private EnemySpawner _enemySpawner;
@@ -225,7 +225,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     private void InitializeObjects()
     {
         InputManager.Initialize();
-        BasicProjectile.Initialize(_projectilePrefab);
+        BasicProjectile.Initialize(_basicProjectilePrefab);
     }
 
 
@@ -280,9 +280,9 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     /// </summary>
     private void InjectObjects()
     {
-        Injector.Instance.Inject(_player);
-        Injector.Instance.Inject(_enemySpawner);
-        Injector.Instance.Inject(_levelManager);
+        //Injector.Instance.Inject(_player);
+        //Injector.Instance.Inject(_enemySpawner);
+        //Injector.Instance.Inject(_levelManager);
 
         Injector.Instance.InjectAllDependenciesInScene(_mainMenuScene);
         //Injector.Instance.InjectAllDependenciesInScene(_gameScene);
