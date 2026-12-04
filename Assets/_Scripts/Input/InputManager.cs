@@ -1,17 +1,25 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using static InputSystem_Actions;
 
 
-public class InputManager : IPlayerActions
+public class InputManager : IPlayerActions, IUIActions, IDisposable
 {
+    public enum InputMode { None, UI, Player }
+    public InputMode CurrentMode { get; private set; } = InputMode.None;
     public static InputManager Instance { get; private set; }
 
     private readonly InputSystem_Actions _inputActions;
+    private bool _disposed;
 
     public event Action OnShootPressed;
     public event Action OnPausePressed;
+
+    private InputSystemUIInputModule _uiModule;
+
 
     #region Test Actions
     public event Action OnTestAction1Pressed;
@@ -25,28 +33,68 @@ public class InputManager : IPlayerActions
     {
         _inputActions = new InputSystem_Actions();
         _inputActions.Player.SetCallbacks(this);
-        EnablePlayerInputActions();
+        _inputActions.UI.SetCallbacks(this);
     }
 
 
-    public static void Initialize()
+    public static void Initialize(EventSystem eventSystem)
     {
-        if (Instance != null)
-            return;
+        Instance ??= new InputManager();
+        Instance.ConfigureUIInputModule(eventSystem);
+        Instance.EnableUIInputActions();
+    }
 
-        Instance = new InputManager();
+
+    private void ConfigureUIInputModule(EventSystem eventSystem)
+    {
+        if (eventSystem == null) throw new ArgumentNullException(nameof(eventSystem));
+        _uiModule = eventSystem.GetComponent<InputSystemUIInputModule>();
+        if (_uiModule == null) throw new InvalidOperationException("EventSystem requires InputSystemUIInputModule.");
+        _uiModule.actionsAsset = _inputActions.asset;
+    }
+
+
+    public void EnableUIInputActions()
+    {
+        _inputActions.Player.Disable();
+        _inputActions.UI.Enable();
+        if (_uiModule != null) _uiModule.enabled = true;
+        CurrentMode = InputMode.UI;
     }
 
 
     public void EnablePlayerInputActions()
     {
+        if (_uiModule != null) _uiModule.enabled = false;
+        _inputActions.UI.Disable();
         _inputActions.Player.Enable();
+        CurrentMode = InputMode.Player;
     }
 
 
     public void DisablePlayerInputActions()
     {
         _inputActions.Player.Disable();
+        CurrentMode = InputMode.None;
+    }
+
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        _inputActions.Player.Disable();
+        _inputActions.UI.Disable();
+
+        if (_uiModule != null)
+            _uiModule.enabled = false;
+
+        _inputActions.Dispose();
+
+        if (ReferenceEquals(Instance, this))
+            Instance = null;
     }
 
 
@@ -79,6 +127,17 @@ public class InputManager : IPlayerActions
     public void OnMove(InputAction.CallbackContext context) { }
 
     public void OnLook(InputAction.CallbackContext context) { }
+
+    public void OnNavigate(InputAction.CallbackContext context) { }
+    public void OnSubmit(InputAction.CallbackContext context) { }
+    public void OnCancel(InputAction.CallbackContext context) { }
+    public void OnPoint(InputAction.CallbackContext context) { }
+    public void OnClick(InputAction.CallbackContext context) { }
+    public void OnRightClick(InputAction.CallbackContext context) { }
+    public void OnMiddleClick(InputAction.CallbackContext context) { }
+    public void OnScrollWheel(InputAction.CallbackContext context) { }
+    public void OnTrackedDevicePosition(InputAction.CallbackContext context) { }
+    public void OnTrackedDeviceOrientation(InputAction.CallbackContext context) { }
 
 
     #region Test Actions

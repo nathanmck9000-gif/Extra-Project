@@ -10,6 +10,11 @@ using UnityEngine.EventSystems;
 [DefaultExecutionOrder(-999)]
 public class GameInitiator : MonoBehaviour, IDependencyProvider
 {
+    public enum StartupPhase { NotStarted, InitializingServices, LoadingMenu, CreatingRuntimeObjects, RegisteringDependencies, InitializingObjects, Ready, Failed }
+    [SerializeField] private bool _logStartupPhases = true;
+    public StartupPhase CurrentStartupPhase { get; private set; }
+    public string StartupFailure { get; private set; }
+    private UniTask _startupTask;
     [SerializeField] private Player _playerPrefab;
     private Player _player;
 
@@ -30,7 +35,6 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     [SerializeField] private PauseMenuManager _pauseMenuScreenPrefab;
     private PauseMenuManager _pauseMenuScreen;
 
-    [SerializeField] private MainMenuManager _mainMenuScreenPrefab;
     private MainMenuManager _mainMenuScreen;
 
     [SerializeField] private Camera _mainCameraPrefab;
@@ -177,33 +181,81 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     #endregion
 
 
-    private async void Start()
+    private void Start()
     {
-        BindObjects();
+        _startupTask = BootstrapAsync();
+    }
 
-        using (var loadingScreenDisposable = new ShowLoadingScreenDisposable(_loadingScreenPrefab))
+    private async UniTask BootstrapAsync()
+    {
+        try
         {
+            ValidatePrefabReferences();
+            SetStartupPhase(StartupPhase.InitializingServices);
+            BindObjects();
             InitializeObjects();
-            loadingScreenDisposable.SetLoadingBarPercent(0.2f);
 
-            await CreateObjects();
+            using var loadingScreenDisposable = new ShowLoadingScreenDisposable(_loadingScreen);
+            SetStartupPhase(StartupPhase.LoadingMenu);
+            loadingScreenDisposable.SetLoadingBarPercent(0.2f);
+            await LoadMainMenuScene();
+            SetStartupPhase(StartupPhase.CreatingRuntimeObjects);
+            CreateRuntimeObjects();
+            ValidateCreatedObjects();
             loadingScreenDisposable.SetLoadingBarPercent(0.4f);
 
-
+            SetStartupPhase(StartupPhase.RegisteringDependencies);
             Injector.Instance.RegisterAsDependencyProvider(this);
-
             InjectObjects();
-            //RegisterSystemProviders();
             loadingScreenDisposable.SetLoadingBarPercent(0.6f);
 
+            SetStartupPhase(StartupPhase.InitializingObjects);
             InitializeCreatedObjects();
+            _mainMenuScreen.Initialize();
             loadingScreenDisposable.SetLoadingBarPercent(0.8f);
-
             PrepareGame();
             loadingScreenDisposable.SetLoadingBarPercent(1f);
+            SetStartupPhase(StartupPhase.Ready);
         }
+        catch (System.Exception exception)
+        {
+            StartupFailure = exception.ToString();
+            var failedPhase = CurrentStartupPhase;
+            CurrentStartupPhase = StartupPhase.Failed;
+            Debug.LogError($"[GameInitiator] Startup failed during {failedPhase}: {exception.Message}", this);
+        }
+    }
 
-        //await BeginGame();
+    private void SetStartupPhase(StartupPhase phase)
+    {
+        CurrentStartupPhase = phase;
+        if (_logStartupPhases) Debug.Log($"[GameInitiator] Startup phase: {phase}", this);
+    }
+
+    private void ValidatePrefabReferences()
+    {
+        Require(_playerPrefab, nameof(_playerPrefab)); Require(_enemyPrefab, nameof(_enemyPrefab));
+        Require(_enemySpawnIndicatorPrefab, nameof(_enemySpawnIndicatorPrefab)); Require(_loadingScreenPrefab, nameof(_loadingScreenPrefab));
+        Require(_basicProjectilePrefab, nameof(_basicProjectilePrefab)); Require(_enemySpawnerPrefab, nameof(_enemySpawnerPrefab));
+        Require(_levelManagerPrefab, nameof(_levelManagerPrefab)); Require(_pauseMenuScreenPrefab, nameof(_pauseMenuScreenPrefab));
+        Require(_mainCameraPrefab, nameof(_mainCameraPrefab)); Require(_directionalLightPrefab, nameof(_directionalLightPrefab));
+        Require(_eventSystemPrefab, nameof(_eventSystemPrefab));
+    }
+
+    private static void Require(Object value, string fieldName)
+    {
+        if (value == null) throw new System.InvalidOperationException($"Required reference '{fieldName}' is not assigned.");
+    }
+
+    private void ValidateCreatedObjects()
+    {
+        Require(_player, nameof(_player)); Require(_enemySpawner, nameof(_enemySpawner));
+        Require(_levelManager, nameof(_levelManager)); Require(_pauseMenuScreen, nameof(_pauseMenuScreen));
+        Require(_mainMenuScreen, nameof(_mainMenuScreen));
+        if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
+            throw new System.InvalidOperationException("MainMenuScene did not finish loading.");
+        if (_eventSystem.GetComponent<EventSystem>() == null)
+            throw new System.InvalidOperationException("EventSystem prefab has no EventSystem component.");
     }
 
 
@@ -224,7 +276,6 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     /// </summary>
     private void InitializeObjects()
     {
-        InputManager.Initialize();
         BasicProjectile.Initialize(_basicProjectilePrefab);
     }
 
@@ -233,15 +284,20 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     /// Creates game objects asynchronously, such as loading scenes and instantiating prefabs.
     /// </summary>
     /// <returns></returns>
-    private async UniTask CreateObjects()
+    private async UniTask LoadMainMenuScene()
     {
-        // Load heavy objects into scene asynchronously using "Resources", "AssetBundles", or "Addressables", and instantiate them here.
-        // e.g. Background, Player, UI, Enemies, etc.
+        await SceneManager.LoadSceneAsync("MainMenuScene", LoadSceneMode.Additive);
+        _mainMenuScene = SceneManager.GetSceneByName("MainMenuScene");
+        if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
+            throw new System.InvalidOperationException("MainMenuScene failed to load.");
 
-        await HandleMainMenuSceneLoading();
+        SceneManager.SetActiveScene(_mainMenuScene);
+        _mainMenuScreen = FindMainMenuManager(_mainMenuScene);
+    }
 
+    private void CreateRuntimeObjects()
+    {
         _gameScene = SceneManager.GetSceneByName("GameScene");
-
         _mainCamera = Instantiate(_mainCameraPrefab);
         _directionalLight = Instantiate(_directionalLightPrefab);
         _eventSystem = Instantiate(_eventSystemPrefab);
@@ -257,21 +313,16 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
 
         _pauseMenuScreen = Instantiate(_pauseMenuScreenPrefab);
         _pauseMenuScreen.gameObject.SetActive(false);
+    }
 
-
-        async UniTask HandleMainMenuSceneLoading()
+    private static MainMenuManager FindMainMenuManager(Scene scene)
+    {
+        foreach (var root in scene.GetRootGameObjects())
         {
-            await SceneManager.LoadSceneAsync("MainMenuScene", LoadSceneMode.Additive);
-
-            _mainMenuScene = SceneManager.GetSceneByName("MainMenuScene");
-
-            if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
-            {
-                throw new System.InvalidOperationException("MainMenuScene failed to load.");
-            }
-
-            SceneManager.SetActiveScene(_mainMenuScene);
+            var manager = root.GetComponentInChildren<MainMenuManager>(true);
+            if (manager != null) return manager;
         }
+        throw new System.InvalidOperationException("MainMenuScene has no MainMenuManager.");
     }
 
 
@@ -304,6 +355,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     /// </summary>
     private void InitializeCreatedObjects()
     {
+        InputManager.Initialize(_eventSystem.GetComponent<EventSystem>());
         _pauseMenuScreen.Initialize();
     }
 
@@ -334,9 +386,9 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
 
     private void OnDestroy()
     {
-        InputManager.Instance?.DisablePlayerInputActions();
-
         if (_player != null)
             _player.UnsubscribeFromInputEvents();
+
+        InputManager.Instance?.Dispose();
     }
 }

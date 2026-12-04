@@ -20,6 +20,7 @@ public class ShowLoadingScreenDisposable : IDisposable
 
     public void Dispose()
     {
-        _loadingScreen.Hide();
+        if (_loadingScreen != null)
+            _loadingScreen.DestroyInstance();
     }
 }

@@ -23,9 +23,14 @@ public class LoadingScreen : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    public void DestroyInstance()
+    {
+        Destroy(gameObject);
+    }
+
 
     public void Destroy()
     {
-        Destroy(this);
+        DestroyInstance();
     }
 }
