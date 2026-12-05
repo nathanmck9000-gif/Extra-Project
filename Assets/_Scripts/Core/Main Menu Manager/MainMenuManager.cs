@@ -34,8 +34,12 @@ public class MainMenuManager : MonoBehaviour
 
     public void Initialize()
     {
-        if (_eventSystem == null) throw new System.InvalidOperationException("EventSystem dependency was not injected.");
-        if (_startGameButton == null) throw new System.InvalidOperationException("Start Game Button is not assigned.");
+        if (_eventSystem == null)
+            throw new System.InvalidOperationException("EventSystem dependency was not injected.");
+
+        if (_startGameButton == null)
+            throw new System.InvalidOperationException("Start Game Button is not assigned.");
+
         MenuScreenNavigation.SelectFirst(_mainMenuScreenCanvas, _eventSystem, _startGameButton);
     }
 
@@ -62,7 +66,7 @@ public class MainMenuManager : MonoBehaviour
 
     private async UniTask StartGameLogic()
     {
-        InputManager.Instance.EnablePlayerInputActions();
+        InputManager.Instance.SwitchToPlayerInputMode();
         // Logic to start the game, e.g., load the first level
 
         await HandleGameSceneLoading();

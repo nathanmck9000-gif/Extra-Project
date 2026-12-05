@@ -15,6 +15,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     public StartupPhase CurrentStartupPhase { get; private set; }
     public string StartupFailure { get; private set; }
     private UniTask _startupTask;
+
     [SerializeField] private Player _playerPrefab;
     private Player _player;
 
@@ -167,6 +168,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
             actionOnGet: indicator =>
             {
                 indicator.gameObject.SetActive(true);
+                indicator.ResetIndicator();
             },
             actionOnRelease: indicator =>
             {
@@ -288,6 +290,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     {
         await SceneManager.LoadSceneAsync("MainMenuScene", LoadSceneMode.Additive);
         _mainMenuScene = SceneManager.GetSceneByName("MainMenuScene");
+
         if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
             throw new System.InvalidOperationException("MainMenuScene failed to load.");
 

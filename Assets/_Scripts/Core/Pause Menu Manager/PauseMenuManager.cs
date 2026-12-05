@@ -18,7 +18,7 @@ public class PauseMenuManager : MonoBehaviour
         InputManager.Instance.OnPausePressed += OnPausePressed;
 
         _pauseScreenCanvas.gameObject.SetActive(false);
-        InputManager.Instance.EnablePlayerInputActions();
+        InputManager.Instance.SwitchToUIInputMode();
     }
 
 
@@ -34,21 +34,22 @@ public class PauseMenuManager : MonoBehaviour
         Time.timeScale = IsPaused ? 0f : 1f;
 
         _pauseScreenCanvas.gameObject.SetActive(IsPaused);
+
         if (IsPaused)
         {
-            InputManager.Instance.EnableUIInputActions();
+            InputManager.Instance.SwitchToUIInputMode();
             MenuScreenNavigation.SelectFirst(_pauseScreenCanvas, _eventSystem);
         }
         else
         {
-            InputManager.Instance.EnablePlayerInputActions();
+            InputManager.Instance.SwitchToPlayerInputMode();
             MenuScreenNavigation.ClearSelection(_eventSystem);
         }
     }
 
     public void ShowGameOverMenu()
     {
-        InputManager.Instance.EnableUIInputActions();
+        InputManager.Instance.SwitchToUIInputMode();
     }
 
 

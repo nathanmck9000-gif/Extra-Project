@@ -14,7 +14,45 @@ PrefabInstance:
 
 '
       objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5311419905758007973}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TogglePausedState
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 530745402591115103, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: 'Resume
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382465573404319828, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Quit Game Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202664177373512381, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_text
       value: 'Resume
 
@@ -47,6 +85,44 @@ PrefabInstance:
     - target: {fileID: 2204047806267575411, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5311419905758007973}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: QuitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3728190944715574235, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: 'Quit Game
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4468661074273675570, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Resume Button
       objectReference: {fileID: 0}
     - target: {fileID: 4568887948499620327, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_text
@@ -122,6 +198,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5548218692915769485, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Options Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 7813054265283058434, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: 'Options
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 8030338425321392143, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -150,9 +236,37 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5311419905758007973}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenOptionsMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8488274631407049004, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_Name
-      value: Pause Menu Screen Variant
+      value: PauseMenuScreen
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

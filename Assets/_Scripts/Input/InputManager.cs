@@ -47,35 +47,70 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
 
     private void ConfigureUIInputModule(EventSystem eventSystem)
     {
-        if (eventSystem == null) throw new ArgumentNullException(nameof(eventSystem));
+        if (eventSystem == null)
+            throw new ArgumentNullException(nameof(eventSystem));
+
         _uiModule = eventSystem.GetComponent<InputSystemUIInputModule>();
-        if (_uiModule == null) throw new InvalidOperationException("EventSystem requires InputSystemUIInputModule.");
+
+        if (_uiModule == null)
+            throw new InvalidOperationException("EventSystem requires InputSystemUIInputModule.");
+
         _uiModule.actionsAsset = _inputActions.asset;
     }
 
 
-    public void EnableUIInputActions()
+    public void SwitchToUIInputMode()
     {
-        _inputActions.Player.Disable();
-        _inputActions.UI.Enable();
-        if (_uiModule != null) _uiModule.enabled = true;
+        DisablePlayerInputActions();
+        EnableUIInputActions();
+
         CurrentMode = InputMode.UI;
     }
 
-
-    public void EnablePlayerInputActions()
+    public void SwitchToPlayerInputMode()
     {
-        if (_uiModule != null) _uiModule.enabled = false;
-        _inputActions.UI.Disable();
-        _inputActions.Player.Enable();
+        DisableUIInputActions();
+        EnablePlayerInputActions();
+
         CurrentMode = InputMode.Player;
     }
 
+    public void DisableAllInput()
+    {
+        DisableUIInputActions();
+        DisablePlayerInputActions();
 
-    public void DisablePlayerInputActions()
+        CurrentMode = InputMode.None;
+    }
+
+
+    private void EnableUIInputActions()
+    {
+        _inputActions.UI.Enable();
+
+        if (_uiModule != null)
+            _uiModule.enabled = true;
+    }
+
+
+    private void DisableUIInputActions()
+    {
+        _inputActions.UI.Disable();
+
+        if (_uiModule != null)
+            _uiModule.enabled = false;
+    }
+
+
+    private void EnablePlayerInputActions()
+    {
+        _inputActions.Player.Enable();
+    }
+
+
+    private void DisablePlayerInputActions()
     {
         _inputActions.Player.Disable();
-        CurrentMode = InputMode.None;
     }
 
 

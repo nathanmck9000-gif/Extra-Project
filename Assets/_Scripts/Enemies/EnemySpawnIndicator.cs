@@ -16,11 +16,13 @@ public class EnemySpawnIndicator : MonoBehaviour
     private float _secondsSinceLastFlash;
 
 
-    private void Start()
+    public void ResetIndicator()
     {
         _elapsedSeconds = 0f;
         _secondsSinceLastFlash = 0f;
+        _meshRenderer.enabled = true;
     }
+
 
     private void Update()
     {

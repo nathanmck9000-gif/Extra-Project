@@ -12,7 +12,43 @@ PrefabInstance:
       propertyPath: m_text
       value: Quit Game
       objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1359825018980640099}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 530745402591115103, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: Start Game
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382465573404319828, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Quit Game Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202664177373512381, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_text
       value: Start Game
       objectReference: {fileID: 0}
@@ -49,6 +85,44 @@ PrefabInstance:
       value: Options Button
       objectReference: {fileID: 0}
     - target: {fileID: 2868554186780073168, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Start Game Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1359825018980640099}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: QuitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059912296446439671, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3728190944715574235, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: 'Quit Game
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4468661074273675570, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_Name
       value: Start Game Button
       objectReference: {fileID: 0}
@@ -128,6 +202,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5548218692915769485, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_Name
+      value: Options Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 7813054265283058434, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_text
+      value: 'Options
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 8030338425321392143, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -156,9 +240,37 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1359825018980640099}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenOptionsMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477538775413530670, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8488274631407049004, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_Name
-      value: Main Menu Screen Variant
+      value: MainMenuScreen
       objectReference: {fileID: 0}
     - target: {fileID: 8666823090590997564, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
       propertyPath: m_Color.a
@@ -172,9 +284,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1359825018980640099}
   m_SourcePrefab: {fileID: 100100000, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
---- !u!114 &3225530274092928985 stripped
+--- !u!114 &3823446090864998971 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2204047806267575411, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
+  m_CorrespondingSourceObject: {fileID: 529912424908732817, guid: cd921687368d8d74f921ae2170c24b13, type: 3}
   m_PrefabInstance: {fileID: 3626870481750918058}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -206,4 +318,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   _mainMenuScreenCanvas: {fileID: 4043118675852940060}
-  _startGameButton: {fileID: 3225530274092928985}
+  _startGameButton: {fileID: 3823446090864998971}
