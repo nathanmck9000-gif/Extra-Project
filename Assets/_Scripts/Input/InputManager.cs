@@ -39,7 +39,13 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
 
     public static void Initialize(EventSystem eventSystem)
     {
-        Instance ??= new InputManager();
+        if (eventSystem == null)
+            throw new ArgumentNullException(nameof(eventSystem));
+
+        Instance?.Dispose();
+
+        Instance = new InputManager();
+
         Instance.ConfigureUIInputModule(eventSystem);
         Instance.EnableUIInputActions();
     }

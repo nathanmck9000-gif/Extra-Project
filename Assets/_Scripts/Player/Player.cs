@@ -59,6 +59,12 @@ public class Player : MonoBehaviour
     }
 
 
+    public void TakeDamage()
+    {
+        // Implement player damage logic here
+    }
+
+
     #region Test Actions
     private void OnTestAction1Pressed()
     {

@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9416d0d54d0174181f14d421d17676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInitiator
+  _logStartupPhases: 1
   _playerPrefab: {fileID: 5405659248990893296, guid: c5df0800921f4c146a5ff68f86596071, type: 3}
   _enemyPrefab: {fileID: 7525271643272449714, guid: 099960b3eff50374994b85243a84f642, type: 3}
   _enemySpawnIndicatorPrefab: {fileID: 6766011107010601557, guid: fc94b10f32ba29447ada230c390ac704, type: 3}
@@ -155,8 +156,7 @@ MonoBehaviour:
   _basicProjectilePrefab: {fileID: 5465591850971790730, guid: 16cbfb939b3a74d49b718fc3d1c62032, type: 3}
   _enemySpawnerPrefab: {fileID: 9133166077754263893, guid: 5fc202798be2a86469a1ec7037d4f164, type: 3}
   _levelManagerPrefab: {fileID: 441218044065495441, guid: 9417e053029b35f4682272f2fea0a6f2, type: 3}
-  _pauseMenuScreenPrefab: {fileID: 5311419905758007973, guid: 3a924c53d56601c46aa7cb671baa7641, type: 3}
-  _mainMenuScreenPrefab: {fileID: 1359825018980640099, guid: 2c3aed8ff7b2fe8498f1ec0b2f896809, type: 3}
+  _menuManagerPrefab: {fileID: 4928313239696311722, guid: 70a7a4de8efd7f14a829f81c9f31205e, type: 3}
   _mainCameraPrefab: {fileID: 1515518841762606311, guid: e4bb548b85a26b44ab4e108361be9506, type: 3}
   _directionalLightPrefab: {fileID: 628689116813011606, guid: 47b549bd046e31b48bd3cb9836098347, type: 3}
   _eventSystemPrefab: {fileID: 4204621522197760325, guid: c4b03a1d4c4165442a7d4ccaaf7bc0dc, type: 3}
