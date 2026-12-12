@@ -3,16 +3,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
-using static InputSystem_Actions;
 
 
-public class InputManager : IPlayerActions, IUIActions, IDisposable
+public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Actions.IUIActions, IDisposable
 {
     public enum InputMode { None, UI, Player }
     public InputMode CurrentMode { get; private set; } = InputMode.None;
     public static InputManager Instance { get; private set; }
 
     private readonly InputSystem_Actions _inputActions;
+    public InputActionAsset ActionsAsset => _inputActions.asset;
+
     private bool _disposed;
 
     public event Action OnShootPressed;
