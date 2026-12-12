@@ -35,9 +35,6 @@ namespace Core.Menus
 
         public override void OpenMenu()
         {
-            if (EventSystem == null)
-                throw new System.InvalidOperationException("EventSystem dependency was not injected into: " + nameof(MainMenu));
-
             if (_startGameButton == null)
                 throw new System.InvalidOperationException("Start Game Button is not assigned for: " + nameof(MainMenu));
 
@@ -55,7 +52,7 @@ namespace Core.Menus
 
         public void OpenOptionsMenu()
         {
-            // Logic to open the options menu
+            MenuManager.Instance.PushMenu(MenuManager.Instance.OptionsMenu);
         }
 
 
@@ -67,7 +64,6 @@ namespace Core.Menus
 
         private async UniTask StartGameLogic()
         {
-            InputManager.Instance.SwitchToPlayerInputMode();
             // Logic to start the game, e.g., load the first level
 
             await HandleGameSceneLoading();
@@ -75,7 +71,7 @@ namespace Core.Menus
             MoveObjectsToGameScene();
             SetGameObjectsActive();
 
-            MenuManager.Instance.CloseCurrentMenu();
+            MenuManager.Instance.SetActiveMenu(null);
             _player.SubscribeToInputEvents();
             _levelManager.BeginGame();
 

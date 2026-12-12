@@ -158,7 +158,6 @@ MonoBehaviour:
   _levelManagerPrefab: {fileID: 441218044065495441, guid: 9417e053029b35f4682272f2fea0a6f2, type: 3}
   _menuManagerPrefab: {fileID: 4928313239696311722, guid: 70a7a4de8efd7f14a829f81c9f31205e, type: 3}
   _mainCameraPrefab: {fileID: 1515518841762606311, guid: e4bb548b85a26b44ab4e108361be9506, type: 3}
-  _directionalLightPrefab: {fileID: 628689116813011606, guid: 47b549bd046e31b48bd3cb9836098347, type: 3}
   _eventSystemPrefab: {fileID: 4204621522197760325, guid: c4b03a1d4c4165442a7d4ccaaf7bc0dc, type: 3}
   _collectionCheck: 1
   _defaultPoolSize: 20

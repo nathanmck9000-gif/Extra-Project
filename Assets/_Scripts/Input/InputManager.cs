@@ -17,6 +17,7 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
 
     public event Action OnShootPressed;
     public event Action OnPausePressed;
+    public event Action OnBackPressed;
 
     private InputSystemUIInputModule _uiModule;
 
@@ -47,7 +48,27 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
         Instance = new InputManager();
 
         Instance.ConfigureUIInputModule(eventSystem);
-        Instance.EnableUIInputActions();
+        Instance.SwitchToUIInputMode();
+        //Instance.LogInputState("After InputManager.Initialize");
+    }
+
+
+    private void LogInputState(string stage)
+    {
+        InputAction back = _inputActions.asset.FindAction("UI/Back", false);
+
+        Debug.Log(
+            $"{stage} | Mode: {CurrentMode} | " +
+            $"UI Map: {_inputActions.UI.enabled} | " +
+            $"Back: {back?.enabled} | " +
+            $"UI Module: {_uiModule?.enabled}"
+        );
+
+        if (back != null)
+        {
+            foreach (var binding in back.bindings)
+                Debug.Log($"Back binding: {binding.effectivePath}");
+        }
     }
 
 
@@ -92,30 +113,38 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
 
     private void EnableUIInputActions()
     {
-        _inputActions.UI.Enable();
+        if (!_inputActions.UI.enabled)
+            _inputActions.UI.Enable();
 
-        if (_uiModule != null)
+        if (_uiModule != null && !_uiModule.enabled)
             _uiModule.enabled = true;
     }
 
 
     private void DisableUIInputActions()
     {
-        _inputActions.UI.Disable();
-
-        if (_uiModule != null)
+        if (_uiModule != null && _uiModule.enabled)
             _uiModule.enabled = false;
+
+        if(_inputActions.UI.enabled)
+            _inputActions.UI.Disable();
     }
 
 
     private void EnablePlayerInputActions()
     {
+        if (_inputActions.Player.enabled)
+            return;
+
         _inputActions.Player.Enable();
     }
 
 
     private void DisablePlayerInputActions()
     {
+        if (!_inputActions.Player.enabled)
+            return;
+
         _inputActions.Player.Disable();
     }
 
@@ -166,12 +195,21 @@ public class InputManager : IPlayerActions, IUIActions, IDisposable
 
 
     public void OnMove(InputAction.CallbackContext context) { }
-
     public void OnLook(InputAction.CallbackContext context) { }
+
+
 
     public void OnNavigate(InputAction.CallbackContext context) { }
     public void OnSubmit(InputAction.CallbackContext context) { }
-    public void OnCancel(InputAction.CallbackContext context) { }
+
+
+    public void OnCancel(InputAction.CallbackContext context) 
+    {
+        if (context.performed)
+            OnBackPressed?.Invoke();
+    }
+
+
     public void OnPoint(InputAction.CallbackContext context) { }
     public void OnClick(InputAction.CallbackContext context) { }
     public void OnRightClick(InputAction.CallbackContext context) { }

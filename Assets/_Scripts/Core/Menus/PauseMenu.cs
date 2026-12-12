@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
-using DependencyInjection;
 
 namespace Core.Menus
 {
@@ -15,18 +13,15 @@ namespace Core.Menus
         protected override Canvas Canvas => _pauseCanvas;
 
 
-        public void Initialize()
+        public void ResumeGame()
         {
-            Canvas.gameObject.SetActive(false);
+            MenuManager.Instance.CloseAllMenus();
         }
 
 
         public void OpenOptionsMenu()
         {
-            // Logic to open the options menu
-
-            Canvas.gameObject.SetActive(false);
-
+            MenuManager.Instance.PushMenu(MenuManager.Instance.OptionsMenu);
         }
 
 

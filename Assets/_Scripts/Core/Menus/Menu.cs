@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+﻿using DependencyInjection;
+using UnityEngine;
 using UnityEngine.EventSystems;
-using DependencyInjection;
 
 namespace Core.Menus
 {
@@ -14,21 +14,21 @@ namespace Core.Menus
 
         public virtual void OpenMenu()
         {
-            // Logic to handle when the menu is opened, e.g., pause the game, show UI, set input mode to menu, etc.
+            if (EventSystem == null)
+                throw new System.InvalidOperationException($"EventSystem dependency was not injected into: {name}");
+
+            if (Canvas == null)
+                throw new System.InvalidOperationException($"Canvas reference is missing from menu: {name}");
 
             Canvas.gameObject.SetActive(true);
             MenuScreenNavigation.SelectFirst(Canvas, EventSystem);
-            InputManager.Instance.SwitchToUIInputMode();
         }
 
 
         public virtual void CloseMenu()
         {
-            // Logic to handle when the menu is closed, e.g., resume the game, hide UI, set input mode to game, etc.
-
             Canvas.gameObject.SetActive(false);
             MenuScreenNavigation.ClearSelection(EventSystem);
-            InputManager.Instance.SwitchToPlayerInputMode();
         }
     }
 }
