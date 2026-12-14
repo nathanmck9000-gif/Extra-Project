@@ -7,9 +7,13 @@ using UnityEngine.InputSystem.UI;
 
 public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Actions.IUIActions, IDisposable
 {
+    public static InputManager Instance { get; private set; }
+
     public enum InputMode { None, UI, Player }
     public InputMode CurrentMode { get; private set; } = InputMode.None;
-    public static InputManager Instance { get; private set; }
+
+    public enum ControlScheme { KeyboardMouse, Gamepad }
+    public ControlScheme CurrentControlScheme { get; private set; }
 
     private const string BindingOverridesKey = "InputBindingOverrides";
 
@@ -24,8 +28,10 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
 
     private InputSystemUIInputModule _uiModule;
 
+    private const float InputActivityThreshold = 0.01f;
 
-    #region Test Actions
+
+    #region Test Action Events
     public event Action OnTestAction1Pressed;
     public event Action OnTestAction2Pressed;
     public event Action OnTestAction3Pressed;
@@ -42,6 +48,14 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
 
         _inputActions.Player.SetCallbacks(this);
         _inputActions.UI.SetCallbacks(this);
+
+        // Select the initial input device.
+        CurrentControlScheme = IsGamepadConnected()
+            ? ControlScheme.Gamepad
+            : ControlScheme.KeyboardMouse;
+
+        // Listen for devices being connected or disconnected.
+        InputSystem.onDeviceChange += OnDeviceChange;
     }
 
 
@@ -100,6 +114,68 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
         PlayerPrefs.Save();
     }
     #endregion
+
+
+    private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+    {
+        if (device is not Gamepad)
+            return;
+
+        switch (change)
+        {
+            case InputDeviceChange.Added:
+            case InputDeviceChange.Reconnected:
+
+                SetControlScheme(ControlScheme.Gamepad);
+                break;
+
+            case InputDeviceChange.Removed:
+            case InputDeviceChange.Disconnected:
+
+                if (!IsGamepadConnected())
+                    SetControlScheme(ControlScheme.KeyboardMouse);
+
+                break;
+        }
+    }
+
+
+    private void SetControlScheme(ControlScheme device)
+    {
+        CurrentControlScheme = device;
+        // Debug.Log($"Control scheme changed to: {CurrentControlScheme}");
+    }
+
+
+    private void TrackInputDevice(InputAction.CallbackContext context)
+    {
+        if (!context.performed || context.control == null)
+            return;
+
+        InputDevice device = context.control.device;
+
+        if (device is Gamepad)
+        {
+            SetControlScheme(ControlScheme.Gamepad);
+        }
+        else if (device is Keyboard || device is Mouse)
+        {
+            SetControlScheme(ControlScheme.KeyboardMouse);
+        }
+    }
+
+
+    public bool TryGetMousePosition(out Vector2 position)
+    {
+        if (Mouse.current == null)
+        {
+            position = Vector2.zero;
+            return false;
+        }
+
+        position = Mouse.current.position.ReadValue();
+        return true;
+    }
 
 
     private void ConfigureUIInputModule(EventSystem eventSystem)
@@ -179,6 +255,18 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     }
 
 
+    private static bool IsGamepadConnected()
+    {
+        foreach (var device in InputSystem.devices)
+        {
+            if (device is Gamepad)
+                return true;
+        }
+
+        return false;
+    }
+
+
     public void Dispose()
     {
         if (_disposed)
@@ -186,6 +274,8 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
 
         // Save the current binding overrides.
         SaveBindingOverrides();
+
+        InputSystem.onDeviceChange -= OnDeviceChange;
 
         _disposed = true;
 
@@ -201,18 +291,24 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
             Instance = null;
     }
 
-
+    #region Input Action Callbacks
     public void OnShoot(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnShootPressed?.Invoke();
+        }
     }
 
 
     public void OnPause(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnPausePressed?.Invoke();
+        }
     }
     
 
@@ -228,13 +324,51 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     }   
 
 
-    public void OnMove(InputAction.CallbackContext context) { }
-    public void OnLook(InputAction.CallbackContext context) { }
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        if (context.performed &&
+            context.ReadValue<Vector2>().sqrMagnitude > InputActivityThreshold)
+        {
+            TrackInputDevice(context);
+        }
+    }
 
 
+    public void OnLook(InputAction.CallbackContext context)
+    {
+        if (context.performed &&
+            context.ReadValue<Vector2>().sqrMagnitude > InputActivityThreshold)
+        {
+            TrackInputDevice(context);
+        }
+    }
 
-    public void OnNavigate(InputAction.CallbackContext context) { }
-    public void OnSubmit(InputAction.CallbackContext context) { }
+
+    public void OnMouseDelta(InputAction.CallbackContext context)
+    {
+        if (context.performed &&
+            context.ReadValue<Vector2>().sqrMagnitude > InputActivityThreshold)
+        {
+            TrackInputDevice(context);
+        }
+    }
+
+
+    public void OnNavigate(InputAction.CallbackContext context)
+    {
+        if(context.performed &&
+           context.ReadValue<Vector2>().sqrMagnitude > InputActivityThreshold)
+        {
+            TrackInputDevice(context);
+        }
+    }
+
+
+    public void OnSubmit(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            TrackInputDevice(context);
+    }
 
 
     public void OnCancel(InputAction.CallbackContext context) 
@@ -244,10 +378,28 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     }
 
 
+    public void OnClick(InputAction.CallbackContext context)
+    {
+        if(context.performed)
+            TrackInputDevice(context);
+    }
+
+
+    public void OnRightClick(InputAction.CallbackContext context)
+    { 
+        if(context.performed)
+            TrackInputDevice(context);
+    }
+
+
+    public void OnMiddleClick(InputAction.CallbackContext context)
+    { 
+        if(context.performed)
+            TrackInputDevice(context);
+    }
+
+
     public void OnPoint(InputAction.CallbackContext context) { }
-    public void OnClick(InputAction.CallbackContext context) { }
-    public void OnRightClick(InputAction.CallbackContext context) { }
-    public void OnMiddleClick(InputAction.CallbackContext context) { }
     public void OnScrollWheel(InputAction.CallbackContext context) { }
     public void OnTrackedDevicePosition(InputAction.CallbackContext context) { }
     public void OnTrackedDeviceOrientation(InputAction.CallbackContext context) { }
@@ -257,25 +409,38 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     public void OnTestAction1(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnTestAction1Pressed?.Invoke();
+        }
     }
 
     public void OnTestAction2(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnTestAction2Pressed?.Invoke();
+        }
     }
 
     public void OnTestAction3(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnTestAction3Pressed?.Invoke();
+        }
     }
 
     public void OnTestAction4(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
+            TrackInputDevice(context);
             OnTestAction4Pressed?.Invoke();
+        }
     }
+    #endregion
     #endregion
 }

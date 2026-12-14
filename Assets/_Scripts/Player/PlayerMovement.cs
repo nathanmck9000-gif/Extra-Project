@@ -23,4 +23,18 @@ public class PlayerMovement
             transform.rotation = Quaternion.LookRotation(lookDirection);
         }
     }
+
+
+    public void RotateTowardsPosition(Transform transform, Vector3 targetPosition)
+    {
+        Vector3 lookDirection = targetPosition - transform.position;
+
+        // Only rotate around the Y axis.
+        lookDirection.y = 0f;
+
+        if (lookDirection.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(lookDirection, Vector3.up);
+        }
+    }
 }

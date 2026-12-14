@@ -71,6 +71,12 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
     }
 
     [Provide]
+    public Camera ProvideMainCamera()
+    {
+        return _mainCamera;
+    }
+
+    [Provide]
     public GameObject ProvideEnemyPrefab()
     {
         return _enemyPrefab.gameObject;

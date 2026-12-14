@@ -392,7 +392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 901464624305322221, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OpenRebindInputsMenu
+      value: OpenInputRebindMenu
       objectReference: {fileID: 0}
     - target: {fileID: 901464624305322221, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

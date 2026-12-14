@@ -19,7 +19,7 @@ namespace Core.Menus
 
 
         // Holds the runtime-created action references so that
-        // we can destroy them when this menu is destroyed.
+        // they can be destroyed when this menu is destroyed.
         private readonly List<InputActionReference> _runtimeReferences = new();
 
         // Tracks the UI components to which we attach listeners.
@@ -109,6 +109,12 @@ namespace Core.Menus
         public void GoBack()
         {
             MenuManager.Instance.GoBack();
+        }
+
+
+        public void ResetAllBindings()
+        {
+            
         }
     }
 }

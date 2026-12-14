@@ -11,6 +11,9 @@ public class Player : MonoBehaviour
     [Inject]
     private List<Enemy> _activeEnemies;
 
+    [Inject]
+    private Camera _mainCamera;
+
 
     public void SubscribeToInputEvents()
     {
@@ -36,12 +39,62 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (_playerMovement == null)
+        if (_playerMovement == null || InputManager.Instance == null)
             return;
 
         _playerMovement.Move(transform, InputManager.Instance.GetMoveInput());
 
         _playerMovement.Rotate(transform, InputManager.Instance.GetLookInput());
+
+        // Choose the appropriate rotation behaviour.
+        switch (InputManager.Instance.CurrentControlScheme)
+        {
+            case InputManager.ControlScheme.Gamepad:
+
+                RotateUsingGamepad(InputManager.Instance);
+                break;
+
+
+            case InputManager.ControlScheme.KeyboardMouse:
+
+                RotateUsingMouse(InputManager.Instance);
+                break;
+        }
+    }
+
+
+    private void RotateUsingGamepad(InputManager inputManager)
+    {
+        _playerMovement.Rotate(transform, inputManager.GetLookInput());
+    }
+
+
+    private void RotateUsingMouse(InputManager inputManager)
+    {
+        if (_mainCamera == null)
+            return;
+
+        // Get the current mouse position.
+        if (!inputManager.TryGetMousePosition(out Vector2 mousePosition))
+            return;
+
+
+        // Convert the mouse screen position into a world-space ray.
+        Ray ray = _mainCamera.ScreenPointToRay(mousePosition);
+
+
+        // Create a horizontal plane at the player's height.
+        Plane groundPlane = new (Vector3.up, new Vector3(0f, transform.position.y, 0f));
+
+
+        // Find where the mouse ray intersects the ground plane.
+        if (groundPlane.Raycast(ray, out float distance))
+        {
+            Vector3 mouseWorldPosition = ray.GetPoint(distance);
+
+            // Rotate towards the mouse's world position.
+            _playerMovement.RotateTowardsPosition(transform, mouseWorldPosition);
+        }
     }
 
 

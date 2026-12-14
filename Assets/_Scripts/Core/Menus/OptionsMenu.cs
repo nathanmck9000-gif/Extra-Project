@@ -13,7 +13,7 @@ namespace Core.Menus
         protected override Canvas Canvas => _pauseCanvas;
 
 
-        public void OpenRebindInputsMenu()
+        public void OpenInputRebindMenu()
         {
             MenuManager.Instance.PushMenu(MenuManager.Instance.InputRebindMenu);
         }
