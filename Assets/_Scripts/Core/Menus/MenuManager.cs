@@ -49,6 +49,9 @@ namespace Core.Menus
 
             InjectMenus();
 
+            // Connect the rebinding UI to InputManager's runtime actions.
+            InputRebindMenu.Initialize();
+
             InputManager.Instance.OnPausePressed += TogglePauseMenu;
             InputManager.Instance.OnBackPressed += GoBack;
 

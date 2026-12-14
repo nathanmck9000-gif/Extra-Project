@@ -11,6 +11,8 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     public InputMode CurrentMode { get; private set; } = InputMode.None;
     public static InputManager Instance { get; private set; }
 
+    private const string BindingOverridesKey = "InputBindingOverrides";
+
     private readonly InputSystem_Actions _inputActions;
     public InputActionAsset ActionsAsset => _inputActions.asset;
 
@@ -34,6 +36,10 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
     private InputManager()
     {
         _inputActions = new InputSystem_Actions();
+
+        // Restore previously saved bindings.
+        LoadBindingOverrides();
+
         _inputActions.Player.SetCallbacks(this);
         _inputActions.UI.SetCallbacks(this);
     }
@@ -71,6 +77,29 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
                 Debug.Log($"Back binding: {binding.effectivePath}");
         }
     }
+
+
+    #region Loading & Saving Binding Overrides
+    private void LoadBindingOverrides()
+    {
+        string rebinds = PlayerPrefs.GetString(BindingOverridesKey, string.Empty);
+
+        if (string.IsNullOrEmpty(rebinds))
+            return;
+
+        _inputActions.LoadBindingOverridesFromJson(rebinds);
+    }
+
+
+    public void SaveBindingOverrides()
+    {
+        string rebinds = _inputActions.SaveBindingOverridesAsJson();
+
+        PlayerPrefs.SetString(BindingOverridesKey, rebinds);
+
+        PlayerPrefs.Save();
+    }
+    #endregion
 
 
     private void ConfigureUIInputModule(EventSystem eventSystem)
@@ -155,7 +184,11 @@ public class InputManager : InputSystem_Actions.IPlayerActions, InputSystem_Acti
         if (_disposed)
             return;
 
+        // Save the current binding overrides.
+        SaveBindingOverrides();
+
         _disposed = true;
+
         _inputActions.Player.Disable();
         _inputActions.UI.Disable();
 
