@@ -2,12 +2,9 @@ using UnityEngine;
 
 public class PlayerMovement
 {
-    private readonly float _moveSpeed = 5f;
-
-
-    public void Move(Transform transform, Vector2 direction)
+    public void Move(Transform transform, Vector2 direction, float moveSpeed)
     {
-        float moveAmount = _moveSpeed * Time.deltaTime;
+        float moveAmount = moveSpeed * Time.deltaTime;
         float moveX = direction.x * moveAmount;
         float moveZ = direction.y * moveAmount;
 

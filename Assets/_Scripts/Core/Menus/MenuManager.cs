@@ -12,6 +12,8 @@ namespace Core.Menus
         [Inject]
         public EventSystem EventSystem { get; set; }
 
+        private Menu[] _menus;
+
         [field: SerializeField]
         public MainMenu MainMenu { get; private set; }
 
@@ -22,7 +24,13 @@ namespace Core.Menus
         public OptionsMenu OptionsMenu { get; private set; }
 
         [field: SerializeField]
-        public InputRebindMenu InputRebindMenu { get; private set; }
+        public GameOverMenu GameOverMenu { get; private set; }
+
+        [field: SerializeField]
+        public InputRebindMenu KeyboardAndMouseInputRebindMenu { get; private set; }
+
+        [field: SerializeField]
+        public InputRebindMenu GamepadInputRebindMenu { get; private set; }
 
 
         public Menu ActiveMenu => _activeMenu;
@@ -46,26 +54,35 @@ namespace Core.Menus
 
             Instance = this;
 
+            _menus = GetComponentsInChildren<Menu>(true);
 
             InjectMenus();
-
-            // Connect the rebinding UI to InputManager's runtime actions.
-            InputRebindMenu.Initialize();
-
-            InputManager.Instance.OnPausePressed += TogglePauseMenu;
-            InputManager.Instance.OnBackPressed += GoBack;
+            InitializeMenus();
+            SubscribeToInputManagerEvents();
 
             SetActiveMenu(MainMenu);
 
 
             void InjectMenus()
             {
-                Menu[] menus = GetComponentsInChildren<Menu>(true);
-
-                foreach (Menu menu in menus)
+                foreach (Menu menu in _menus)
                 {
                     Injector.Instance.Inject(menu);
                 }
+            }
+
+            void InitializeMenus()
+            {
+                foreach (Menu menu in _menus)
+                {
+                    menu.Initialize();
+                }
+            }
+
+            void SubscribeToInputManagerEvents()
+            {
+                InputManager.Instance.OnPausePressed += TogglePauseMenu;
+                InputManager.Instance.OnBackPressed += GoBack;
             }
         }
 

@@ -1,3 +1,4 @@
+using Core.Menus;
 using DependencyInjection;
 using UnityEngine;
 
@@ -5,6 +6,9 @@ public class LevelManager : MonoBehaviour
 {
     [Inject]
     private EnemySpawner _enemySpawner;
+
+    [Inject]
+    private Player _player;
 
     private int _currentLevel = 1;
 
@@ -14,14 +18,31 @@ public class LevelManager : MonoBehaviour
     // Set their position to a random spawn position
 
 
+    public void Initialize()
+    {
+        _player.OnPlayerDied += GameOver;
+        _enemySpawner.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
+        Debug.Log("Level Manager initialized.");
+    }
+
+
     public void BeginGame()
     {
+        _currentLevel = 1;
+
+        _player.ResetPlayer();
+        _enemySpawner.ResetSpawner();
+
+        MenuManager.Instance.SetActiveMenu(null);
+
         StartNextLevel();
     }
 
 
     private void StartNextLevel()
     {
+        Debug.Log($"Starting Level {_currentLevel}");
+
         _enemySpawner.SpawnEnemiesAtRandomStartPositions(_currentLevel);
     }
 
@@ -38,5 +59,28 @@ public class LevelManager : MonoBehaviour
     {
         EndCurrentLevel();
         StartNextLevel();
+    }
+
+
+    public void GameOver()
+    {
+        Debug.Log("Game Over!");
+        MenuManager.Instance.SetActiveMenu(MenuManager.Instance.GameOverMenu);
+    }
+
+
+    public void RestartGame()
+    {
+        BeginGame();
+    }
+
+
+    public void OnDestroy()
+    {
+        if (_player != null)
+            _player.OnPlayerDied -= GameOver;
+
+        if (_enemySpawner != null)
+            _enemySpawner.OnAllEnemiesDefeated -= OnAllEnemiesDefeated;
     }
 }

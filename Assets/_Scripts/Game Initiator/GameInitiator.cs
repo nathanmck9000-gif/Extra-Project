@@ -382,6 +382,7 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
         InputManager.Initialize(eventSystem);
 
         _menuManager.Initialize();
+        _levelManager.Initialize();
     }
 
 
@@ -411,9 +412,6 @@ public class GameInitiator : MonoBehaviour, IDependencyProvider
 
     private void OnDestroy()
     {
-        if (_player != null)
-            _player.UnsubscribeFromInputEvents();
-
         InputManager.Instance?.Dispose();
     }
 }

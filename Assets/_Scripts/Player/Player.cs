@@ -1,21 +1,59 @@
 using DependencyInjection;
-using System.Collections.Generic;
-using System.Linq;
+using System;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField]
+    private PlayerStats _playerStats;
+
     [Inject]
     private PlayerMovement _playerMovement;
 
     [Inject]
-    private List<Enemy> _activeEnemies;
-
-    [Inject]
     private Camera _mainCamera;
 
+    public event Action OnPlayerDied;
 
-    public void SubscribeToInputEvents()
+    private int _hP;
+
+    private float _moveSpeed;
+
+
+    public void Initialize()
+    {
+        SubscribeToInputEvents();
+        ResetPlayer();
+    }
+
+
+    public void ResetPlayer()
+    {
+        transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        ResetStats();
+    }
+
+
+    public void ResetStats()
+    {
+        ResetHealthToMax();
+        ResetMoveSpeedToBase();
+    }
+
+
+    private void ResetHealthToMax()
+    {
+        _hP = _playerStats.MaxHP;
+    }
+
+
+    private void ResetMoveSpeedToBase()
+    {
+        _moveSpeed = _playerStats.BaseMoveSpeed;
+    }
+
+
+    private void SubscribeToInputEvents()
     {
         InputManager.Instance.OnShootPressed += OnShootPressed;
 
@@ -26,8 +64,11 @@ public class Player : MonoBehaviour
     }
 
 
-    public void UnsubscribeFromInputEvents()
+    private void UnsubscribeFromInputEvents()
     {
+        if (InputManager.Instance == null)
+            return;
+
         InputManager.Instance.OnShootPressed -= OnShootPressed;
 
         InputManager.Instance.OnTestAction1Pressed -= OnTestAction1Pressed;
@@ -42,7 +83,7 @@ public class Player : MonoBehaviour
         if (_playerMovement == null || InputManager.Instance == null)
             return;
 
-        _playerMovement.Move(transform, InputManager.Instance.GetMoveInput());
+        _playerMovement.Move(transform, InputManager.Instance.GetMoveInput(), _moveSpeed);
 
         _playerMovement.Rotate(transform, InputManager.Instance.GetLookInput());
 
@@ -112,16 +153,21 @@ public class Player : MonoBehaviour
     }
 
 
-    public void TakeDamage()
+    public void TakeDamage(int amount)
     {
-        // Implement player damage logic here
+        _hP -= amount;
+
+        Debug.Log($"Player took damage! Health: {_hP}");
+
+        if (_hP <= 0)
+            OnPlayerDied?.Invoke();
     }
 
 
     #region Test Actions
     private void OnTestAction1Pressed()
     {
-        DefeatAllEnemies();
+        // DefeatAllEnemies();
     }
 
 
@@ -144,15 +190,8 @@ public class Player : MonoBehaviour
     #endregion
 
 
-    private void DefeatAllEnemies()
+    public void OnDestroy()
     {
-        // for each enemy that has been spawned from the pool, call OnDefeated() to return it to the pool
-
-        var enemies = _activeEnemies.ToList();
-
-        foreach (var enemy in enemies)
-        {
-            enemy.DestroyEnemy();
-        }
+        UnsubscribeFromInputEvents();
     }
 }

@@ -26,8 +26,10 @@ namespace Core.Menus
         private readonly List<RebindActionUI> _rebindUIs = new();
 
 
-        public void Initialize()
+        public override void Initialize()
         {
+            base.Initialize();
+
             if (InputManager.Instance == null)
                 throw new System.InvalidOperationException("InputManager must be initialized before InputRebindMenu.");
 

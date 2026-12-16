@@ -9,9 +9,6 @@ namespace Core.Menus
     public class MainMenu : Menu
     {
         [SerializeField]
-        private MenuManager _menuManager;
-
-        [SerializeField]
         private Canvas _mainMenuCanvas;
 
         protected override Canvas Canvas => _mainMenuCanvas;
@@ -31,6 +28,14 @@ namespace Core.Menus
 
         private Scene _gameScene;
 
+
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            if (_startGameButton == null)
+                throw new System.InvalidOperationException("Start Game Button is not assigned for: " + nameof(MainMenu));
+        }
 
 
         public override void OpenMenu()
@@ -72,7 +77,8 @@ namespace Core.Menus
             SetGameObjectsActive();
 
             MenuManager.Instance.SetActiveMenu(null);
-            _player.SubscribeToInputEvents();
+
+            _player.Initialize();
             _levelManager.BeginGame();
 
             #region HandleGameSceneLoading(), MoveObjectsToGameScene(), & SetGameObjectsActive()

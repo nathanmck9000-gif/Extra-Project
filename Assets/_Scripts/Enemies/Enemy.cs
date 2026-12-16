@@ -73,4 +73,13 @@ public class Enemy : MonoBehaviour, IProjectileTarget
         float knockbackDistance = 1f;
         transform.Translate(knockbackDirection * knockbackDistance, Space.World);
     }
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent<Player>(out var player))
+        {
+            player.TakeDamage(_stats.Damage);
+        }
+    }
 }

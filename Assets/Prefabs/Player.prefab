@@ -248,3 +248,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb23a52db896c064faaee9fd88212e84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  _playerStats: {fileID: 11400000, guid: 4bfea33ba7501ba43b95d432397d7acc, type: 2}

@@ -8,6 +8,11 @@ public class EnemySpawner : MonoBehaviour
 {
     private static WaitForSeconds _waitForSeconds2 = new(2f);
 
+    private Coroutine _spawnEnemiesCoroutine;
+
+    public event System.Action OnAllEnemiesDefeated;
+
+
     [Inject]
     private IObjectPool<Enemy> _enemyPool;
 
@@ -17,19 +22,23 @@ public class EnemySpawner : MonoBehaviour
     [Inject]
     private List<Enemy> _activeEnemies;
 
-    [Inject]
-    private Transform _playerTransform;
-
-    [Inject]
-    private LevelManager _levelManager;
-
+    private List<EnemySpawnIndicator> _activeIndicators = new();
 
 
     public void SpawnEnemiesAtRandomStartPositions(int amount)
     {
+        // Stop any existing spawning coroutine.
+        if (_spawnEnemiesCoroutine != null)
+        {
+            StopCoroutine(_spawnEnemiesCoroutine);
+            _spawnEnemiesCoroutine = null;
+        }
+
+        Debug.Log($"Spawning enemies: {amount}");
+
         List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
 
-        StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));
+        _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));
     }
 
 
@@ -38,6 +47,8 @@ public class EnemySpawner : MonoBehaviour
         foreach (Vector3 position in spawnPositions)
         {
             var indicator = _indicatorPool.Get();
+
+            _activeIndicators.Add(indicator);
 
             indicator.transform.SetPositionAndRotation(position, Quaternion.identity);
         }
@@ -51,24 +62,67 @@ public class EnemySpawner : MonoBehaviour
 
             enemy.transform.SetPositionAndRotation(position, Quaternion.identity);
         }
+
+        _spawnEnemiesCoroutine = null;
+    }
+
+
+    public void ResetSpawner()
+    {
+        // Stop the spawning coroutine if it's active.
+        if (_spawnEnemiesCoroutine != null)
+        {
+            StopCoroutine(_spawnEnemiesCoroutine);
+            _spawnEnemiesCoroutine = null;
+        }
+
+        ReturnAllEnemiesToPool();
+        ReturnAllIndicatorsToPool();
     }
 
 
     public void ReturnEnemyToPool(Enemy enemy)
     {
-        _enemyPool.Release(enemy);
+        // Ignore enemies that have already been returned.
+        if (!_activeEnemies.Contains(enemy))
+            return;
 
+        _enemyPool.Release(enemy);
 
         if (_activeEnemies.Count == 0)
         {
-            _levelManager.OnAllEnemiesDefeated();
+            OnAllEnemiesDefeated?.Invoke();
+        }
+    }
+
+
+    private void ReturnAllEnemiesToPool()
+    {
+        var enemies = _activeEnemies.ToArray();
+
+        foreach (var enemy in enemies)
+        {
+            _enemyPool.Release(enemy);
         }
     }
 
 
     public void ReturnIndicatorToPool(EnemySpawnIndicator indicator)
     {
+        _activeIndicators.Remove(indicator);
+
         _indicatorPool.Release(indicator);
+    }
+
+
+    private void ReturnAllIndicatorsToPool()
+    {
+        var indicators = _activeIndicators.ToArray();
+
+        foreach (var indicator in indicators)
+        {
+            ReturnIndicatorToPool(indicator);
+        }
     }
 
 
