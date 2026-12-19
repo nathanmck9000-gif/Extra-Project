@@ -1,11 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "EnemyStats", menuName = "ScriptableObjects/EnemyStats")]
-public class EnemyStats : ScriptableObject
+namespace ArcadeShooter.Assets._Scripts.Enemies
 {
-    public float MoveSpeed;
+    [CreateAssetMenu(fileName = "EnemyStats", menuName = "ScriptableObjects/EnemyStats")]
+    public class EnemyStats : ScriptableObject
+    {
+        public float MoveSpeed;
 
-    public int Health;
+        public int Health;
 
-    public int Damage;
+        public int Damage;
+    }
 }

@@ -1,9 +1,10 @@
+using ArcadeShooter.Assets._Scripts.Input;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Samples.RebindUI;
 
-namespace Core.Menus
+namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public class InputRebindMenu : Menu
     {

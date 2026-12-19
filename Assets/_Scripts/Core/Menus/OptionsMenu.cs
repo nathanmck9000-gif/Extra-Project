@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Core.Menus
+namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public class OptionsMenu : Menu
     {

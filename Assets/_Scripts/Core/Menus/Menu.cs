@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Core.Menus
+namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public abstract class Menu : MonoBehaviour
     {

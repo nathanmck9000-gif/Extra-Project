@@ -1,6 +1,9 @@
+using ArcadeShooter.Assets._Scripts.Projectiles;
 
-
-public interface IProjectileTarget
+namespace ArcadeShooter.Assets._Scripts.Core.Interfaces
 {
-    public void OnProjectileHit(Projectile projectile);
+    public interface IProjectileTarget
+    {
+        public void OnProjectileHit(Projectile projectile);
+    }
 }

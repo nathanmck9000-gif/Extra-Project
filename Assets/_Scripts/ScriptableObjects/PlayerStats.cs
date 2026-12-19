@@ -1,9 +1,12 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PlayerStats", menuName = "ScriptableObjects/PlayerStats")]
-public class PlayerStats : ScriptableObject
+namespace ArcadeShooter.Assets._Scripts.Players
 {
-    public int MaxHP;
+    [CreateAssetMenu(fileName = "PlayerStats", menuName = "ScriptableObjects/PlayerStats")]
+    public class PlayerStats : ScriptableObject
+    {
+        public int MaxHP;
 
-    public float BaseMoveSpeed;
+        public float BaseMoveSpeed;
+    }
 }

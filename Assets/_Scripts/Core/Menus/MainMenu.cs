@@ -1,10 +1,13 @@
+using ArcadeShooter.Assets._Scripts.Core.Level_Manager;
+using ArcadeShooter.Assets._Scripts.Enemies;
+using ArcadeShooter.Assets._Scripts.Players;
 using Cysharp.Threading.Tasks;
 using DependencyInjection;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace Core.Menus
+namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public class MainMenu : Menu
     {

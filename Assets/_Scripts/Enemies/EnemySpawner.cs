@@ -4,169 +4,171 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public class EnemySpawner : MonoBehaviour
+namespace ArcadeShooter.Assets._Scripts.Enemies
 {
-    private static WaitForSeconds _waitForSeconds2 = new(2f);
-
-    private Coroutine _spawnEnemiesCoroutine;
-
-    public event System.Action OnAllEnemiesDefeated;
-
-
-    [Inject]
-    private IObjectPool<Enemy> _enemyPool;
-
-    [Inject]
-    private IObjectPool<EnemySpawnIndicator> _indicatorPool;
-
-    [Inject]
-    private List<Enemy> _activeEnemies;
-
-    private List<EnemySpawnIndicator> _activeIndicators = new();
-
-
-    public void SpawnEnemiesAtRandomStartPositions(int amount)
+    public class EnemySpawner : MonoBehaviour
     {
-        // Stop any existing spawning coroutine.
-        if (_spawnEnemiesCoroutine != null)
+        private static WaitForSeconds _waitForSeconds2 = new(2f);
+
+        private Coroutine _spawnEnemiesCoroutine;
+
+        public event System.Action OnAllEnemiesDefeated;
+
+
+        [Inject]
+        private IObjectPool<Enemy> _enemyPool;
+
+        [Inject]
+        private IObjectPool<EnemySpawnIndicator> _indicatorPool;
+
+        [Inject]
+        private List<Enemy> _activeEnemies;
+
+        private List<EnemySpawnIndicator> _activeIndicators = new();
+
+
+        public void SpawnEnemiesAtRandomStartPositions(int amount)
         {
-            StopCoroutine(_spawnEnemiesCoroutine);
+            // Stop any existing spawning coroutine.
+            if (_spawnEnemiesCoroutine != null)
+            {
+                StopCoroutine(_spawnEnemiesCoroutine);
+                _spawnEnemiesCoroutine = null;
+            }
+
+            Debug.Log($"Spawning enemies: {amount}");
+
+            List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
+
+            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));
+        }
+
+
+        private IEnumerator SpawnEnemiesCoroutine(List<Vector3> spawnPositions)
+        {
+            foreach (Vector3 position in spawnPositions)
+            {
+                var indicator = _indicatorPool.Get();
+
+                _activeIndicators.Add(indicator);
+
+                indicator.transform.SetPositionAndRotation(position, Quaternion.identity);
+            }
+
+            yield return _waitForSeconds2;
+
+
+            foreach (Vector3 position in spawnPositions)
+            {
+                var enemy = _enemyPool.Get();
+
+                enemy.transform.SetPositionAndRotation(position, Quaternion.identity);
+            }
+
             _spawnEnemiesCoroutine = null;
         }
 
-        Debug.Log($"Spawning enemies: {amount}");
 
-        List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
-
-        _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));
-    }
-
-
-    private IEnumerator SpawnEnemiesCoroutine(List<Vector3> spawnPositions)
-    {
-        foreach (Vector3 position in spawnPositions)
+        public void ResetSpawner()
         {
-            var indicator = _indicatorPool.Get();
+            // Stop the spawning coroutine if it's active.
+            if (_spawnEnemiesCoroutine != null)
+            {
+                StopCoroutine(_spawnEnemiesCoroutine);
+                _spawnEnemiesCoroutine = null;
+            }
 
-            _activeIndicators.Add(indicator);
-
-            indicator.transform.SetPositionAndRotation(position, Quaternion.identity);
+            ReturnAllEnemiesToPool();
+            ReturnAllIndicatorsToPool();
         }
 
-        yield return _waitForSeconds2;
 
-
-        foreach (Vector3 position in spawnPositions)
+        public void ReturnEnemyToPool(Enemy enemy)
         {
-            var enemy = _enemyPool.Get();
+            // Ignore enemies that have already been returned.
+            if (!_activeEnemies.Contains(enemy))
+                return;
 
-            enemy.transform.SetPositionAndRotation(position, Quaternion.identity);
-        }
-
-        _spawnEnemiesCoroutine = null;
-    }
-
-
-    public void ResetSpawner()
-    {
-        // Stop the spawning coroutine if it's active.
-        if (_spawnEnemiesCoroutine != null)
-        {
-            StopCoroutine(_spawnEnemiesCoroutine);
-            _spawnEnemiesCoroutine = null;
-        }
-
-        ReturnAllEnemiesToPool();
-        ReturnAllIndicatorsToPool();
-    }
-
-
-    public void ReturnEnemyToPool(Enemy enemy)
-    {
-        // Ignore enemies that have already been returned.
-        if (!_activeEnemies.Contains(enemy))
-            return;
-
-        _enemyPool.Release(enemy);
-
-        if (_activeEnemies.Count == 0)
-        {
-            OnAllEnemiesDefeated?.Invoke();
-        }
-    }
-
-
-    private void ReturnAllEnemiesToPool()
-    {
-        var enemies = _activeEnemies.ToArray();
-
-        foreach (var enemy in enemies)
-        {
             _enemyPool.Release(enemy);
-        }
-    }
 
-
-    public void ReturnIndicatorToPool(EnemySpawnIndicator indicator)
-    {
-        _activeIndicators.Remove(indicator);
-
-        _indicatorPool.Release(indicator);
-    }
-
-
-    private void ReturnAllIndicatorsToPool()
-    {
-        var indicators = _activeIndicators.ToArray();
-
-        foreach (var indicator in indicators)
-        {
-            ReturnIndicatorToPool(indicator);
-        }
-    }
-
-
-    private List<Vector3> GetRandomSpawnPositions(int amount)
-    {
-        List<Vector3> positions = new(amount);
-
-        for (int i = 0; i < amount; i++)
-        {
-            positions.Add(GetRandomSpawnPosition());
+            if (_activeEnemies.Count == 0)
+            {
+                OnAllEnemiesDefeated?.Invoke();
+            }
         }
 
-        return positions;
-    }
 
-
-    private static Vector3 GetRandomSpawnPosition()
-    {
-        int region = Random.Range(0, 4);
-
-        float min = 6f;
-        float max = 10f;
-
-
-        return region switch
+        private void ReturnAllEnemiesToPool()
         {
-            // Top
-            0 => new Vector3(Random.Range(-max, max), 0f, Random.Range(min, max)),
+            var enemies = _activeEnemies.ToArray();
 
-            // Bottom
-            1 => new Vector3(Random.Range(-max, max), 0f, Random.Range(-min, -max)),
+            foreach (var enemy in enemies)
+            {
+                _enemyPool.Release(enemy);
+            }
+        }
 
-            // Left
-            2 => new Vector3(Random.Range(-min, -max), 0f, Random.Range(-max, max)),
 
-            // Right
-            3 => new Vector3(Random.Range(min, max), 0f, Random.Range(-max, max)),
+        public void ReturnIndicatorToPool(EnemySpawnIndicator indicator)
+        {
+            _activeIndicators.Remove(indicator);
 
-            // Default
-            _ => new Vector3(10f, 0f, 10f)
-        };
+            _indicatorPool.Release(indicator);
+        }
+
+
+        private void ReturnAllIndicatorsToPool()
+        {
+            var indicators = _activeIndicators.ToArray();
+
+            foreach (var indicator in indicators)
+            {
+                ReturnIndicatorToPool(indicator);
+            }
+        }
+
+
+        private List<Vector3> GetRandomSpawnPositions(int amount)
+        {
+            List<Vector3> positions = new(amount);
+
+            for (int i = 0; i < amount; i++)
+            {
+                positions.Add(GetRandomSpawnPosition());
+            }
+
+            return positions;
+        }
+
+
+        private static Vector3 GetRandomSpawnPosition()
+        {
+            int region = Random.Range(0, 4);
+
+            float min = 6f;
+            float max = 10f;
+
+
+            return region switch
+            {
+                // Top
+                0 => new Vector3(Random.Range(-max, max), 0f, Random.Range(min, max)),
+
+                // Bottom
+                1 => new Vector3(Random.Range(-max, max), 0f, Random.Range(-min, -max)),
+
+                // Left
+                2 => new Vector3(Random.Range(-min, -max), 0f, Random.Range(-max, max)),
+
+                // Right
+                3 => new Vector3(Random.Range(min, max), 0f, Random.Range(-max, max)),
+
+                // Default
+                _ => new Vector3(10f, 0f, 10f)
+            };
+        }
     }
 }
-
 
 
 

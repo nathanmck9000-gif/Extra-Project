@@ -1,7 +1,8 @@
+using ArcadeShooter.Assets._Scripts.Core.Level_Manager;
 using DependencyInjection;
 using UnityEngine;
 
-namespace Core.Menus
+namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public class GameOverMenu : Menu
     {

@@ -1,36 +1,39 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LoadingScreen : MonoBehaviour
+namespace ArcadeShooter.Assets._Scripts.Core.LoadingScreen
 {
-    [SerializeField] private Slider _loadingBarSlider;
-
-
-    public void Show()
+    public class LoadingScreen : MonoBehaviour
     {
-        gameObject.SetActive(true);
-    }
+        [SerializeField] private Slider _loadingBarSlider;
 
 
-    public void SetLoadingBarPercent(float percent)
-    {
-        _loadingBarSlider.value = percent;
-    }
+        public void Show()
+        {
+            gameObject.SetActive(true);
+        }
 
 
-    public void Hide()
-    {
-        gameObject.SetActive(false);
-    }
-
-    public void DestroyInstance()
-    {
-        Destroy(gameObject);
-    }
+        public void SetLoadingBarPercent(float percent)
+        {
+            _loadingBarSlider.value = percent;
+        }
 
 
-    public void Destroy()
-    {
-        DestroyInstance();
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
+
+        public void DestroyInstance()
+        {
+            Destroy(gameObject);
+        }
+
+
+        public void Destroy()
+        {
+            DestroyInstance();
+        }
     }
 }

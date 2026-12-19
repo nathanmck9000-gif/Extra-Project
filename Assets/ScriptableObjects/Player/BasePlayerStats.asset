@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ec3c757367cf7b449cb8b09e1ae0312, type: 3}
   m_Name: BasePlayerStats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  BaseMoveSpeed: 0
-  MaxHP: 0
+  MaxHP: 1
+  BaseMoveSpeed: 5

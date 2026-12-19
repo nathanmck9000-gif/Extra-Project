@@ -1,11 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ProjectileStats", menuName = "ScriptableObjects/ProjectileStats")]
-public class ProjectileStats : ScriptableObject
+namespace ArcadeShooter.Assets._Scripts.Projectiles
 {
-    public float MoveSpeed;
+    [CreateAssetMenu(fileName = "ProjectileStats", menuName = "ScriptableObjects/ProjectileStats")]
+    public class ProjectileStats : ScriptableObject
+    {
+        public float MoveSpeed;
 
-    public float LifetimeSeconds;
+        public float LifetimeSeconds;
 
-    public int Damage;
+        public int Damage;
+    }
 }
