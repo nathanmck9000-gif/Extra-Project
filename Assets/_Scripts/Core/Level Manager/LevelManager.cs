@@ -45,8 +45,6 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
 
         private void StartNextLevel()
         {
-            Debug.Log($"Starting Level {_currentLevel}");
-
             _enemySpawner.SpawnEnemiesAtRandomStartPositions(_currentLevel);
         }
 

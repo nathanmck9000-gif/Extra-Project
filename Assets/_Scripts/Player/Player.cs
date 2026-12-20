@@ -1,3 +1,4 @@
+using ArcadeShooter.Assets._Scripts.Core.Sounds;
 using ArcadeShooter.Assets._Scripts.Input;
 using ArcadeShooter.Assets._Scripts.Projectiles;
 using DependencyInjection;
@@ -154,6 +155,8 @@ namespace ArcadeShooter.Assets._Scripts.Players
             var projectile = BasicProjectile.Pool.Get();
 
             projectile.transform.SetPositionAndRotation(transform.position + transform.forward, transform.rotation);
+
+            SoundFXManager.Instance.PlaySoundFXClip(_playerStats.ShootSoundFX, transform, _playerStats.ShootSoundVolume);
         }
 
 

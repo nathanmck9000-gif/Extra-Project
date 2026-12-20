@@ -1,6 +1,7 @@
 using ArcadeShooter.Assets._Scripts.Core.LoadingScreen;
 using ArcadeShooter.Assets._Scripts.Core.Menus;
 using ArcadeShooter.Assets._Scripts.Core.Level_Manager;
+using ArcadeShooter.Assets._Scripts.Core.Sounds;
 using ArcadeShooter.Assets._Scripts.Input;
 using ArcadeShooter.Assets._Scripts.Enemies;
 using ArcadeShooter.Assets._Scripts.Players;
@@ -42,6 +43,12 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
 
         [SerializeField] private MenuManager _menuManagerPrefab;
         private MenuManager _menuManager;
+
+        [SerializeField] private SoundFXManager _soundFXManagerPrefab;
+        private SoundFXManager _soundFXManager;
+
+        [SerializeField] private MusicManager _musicManagerPrefab;
+        private MusicManager _musicManager;
 
         [SerializeField] private Camera _mainCameraPrefab;
         private Camera _mainCamera;
@@ -254,6 +261,8 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
 
             Require(_loadingScreenPrefab, nameof(_loadingScreenPrefab));
             Require(_menuManagerPrefab, nameof(_menuManagerPrefab));
+            Require(_soundFXManagerPrefab, nameof(_soundFXManagerPrefab));
+            Require(_musicManagerPrefab, nameof(_musicManagerPrefab));
 
             Require(_mainCameraPrefab, nameof(_mainCameraPrefab));
             //Require(_directionalLightPrefab, nameof(_directionalLightPrefab));
@@ -304,6 +313,8 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             _levelManager.gameObject.SetActive(false);
 
             _menuManager = Instantiate(_menuManagerPrefab);
+            _soundFXManager = Instantiate(_soundFXManagerPrefab);
+            _musicManager = Instantiate(_musicManagerPrefab);
         }
 
 
@@ -314,6 +325,8 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             Require(_levelManager, nameof(_levelManager));
             Require(_menuManager, nameof(_menuManager));
             Require(_eventSystem, nameof(_eventSystem));
+            Require(_soundFXManager, nameof(_soundFXManager));
+            Require(_musicManager, nameof(_musicManager));
 
 
             //if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
@@ -389,6 +402,8 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
 
             _menuManager.Initialize();
             _levelManager.Initialize();
+            _soundFXManager.Initialize();
+            _musicManager.Initialize();
         }
 
 

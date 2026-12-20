@@ -22,6 +22,12 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         }
 
 
+        public void OpenAudioSettingsMenu()
+        {
+            MenuManager.Instance.PushMenu(MenuManager.Instance.AudioSettingsMenu);
+        }
+
+
         public void GoBack()
         {
             MenuManager.Instance.GoBack();

@@ -31,6 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6337040842876569177}
+  - {fileID: 3227448043654575041}
   - {fileID: 4713981961262570155}
   - {fileID: 8329951162039440483}
   - {fileID: 693766842826590190}
@@ -53,6 +54,7 @@ MonoBehaviour:
   <MainMenu>k__BackingField: {fileID: 4271814549181486735}
   <PauseMenu>k__BackingField: {fileID: 2476195513032186071}
   <OptionsMenu>k__BackingField: {fileID: 5147883906563710788}
+  <AudioSettingsMenu>k__BackingField: {fileID: 1993568263285053704}
   <GameOverMenu>k__BackingField: {fileID: 2000123001065394866}
   <KeyboardAndMouseInputRebindMenu>k__BackingField: {fileID: 6555009543865367212}
   <GamepadInputRebindMenu>k__BackingField: {fileID: 161868331502328729}
@@ -412,7 +414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1799052652382003496, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_Name
-      value: Back Button
+      value: Audio Button
       objectReference: {fileID: 0}
     - target: {fileID: 2427154067559461259, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -432,11 +434,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2427154067559461259, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GoBack
+      value: OpenAudioSettingsMenu
       objectReference: {fileID: 0}
     - target: {fileID: 2427154067559461259, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Core.Menus.OptionsMenu, Assembly-CSharp
+      value: ArcadeShooter.Assets._Scripts.Core.Menus.OptionsMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2427154067559461259, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -448,9 +450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4063711615761320615, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_text
-      value: 'Back
-
-'
+      value: Audio
       objectReference: {fileID: 0}
     - target: {fileID: 5127135176167633393, guid: b0e4ebec62633154c83eeb0cd1e13aee, type: 3}
       propertyPath: m_Name
@@ -591,7 +591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5513045663235411122, guid: 6cf3e2c375f1a954abce3f098c8f3399, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -931,4 +931,145 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3063485060497903833, guid: 3a924c53d56601c46aa7cb671baa7641, type: 3}
   m_PrefabInstance: {fileID: 7775679093828618866}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8293771077308349337
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1115598673939134404}
+    m_Modifications:
+    - target: {fileID: 1849138022120156913, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298079105630849555, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6482810716178515029, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6482810716178515029, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6482810716178515029, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558053490596192024, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558053490596192024, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558053490596192024, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6698982928536090200, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6698982928536090200, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7362309557415225195, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_Name
+      value: AudioSettingsMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7410870101722234130, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7410870101722234130, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410858460621360437, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410858460621360437, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8620242290416394196, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8620242290416394196, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8620242290416394196, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+--- !u!114 &1993568263285053704 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7544645516911862417, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+  m_PrefabInstance: {fileID: 8293771077308349337}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26bdccf6fd3002a4d8b8d23c87f6a23d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcadeShooter.AudioSettingsMenu
+--- !u!4 &3227448043654575041 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6904957483921442904, guid: 446d3ce06fb44954b97b02f63dec52b0, type: 3}
+  m_PrefabInstance: {fileID: 8293771077308349337}
   m_PrefabAsset: {fileID: 0}

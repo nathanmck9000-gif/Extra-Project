@@ -36,8 +36,6 @@ namespace ArcadeShooter.Assets._Scripts.Enemies
                 _spawnEnemiesCoroutine = null;
             }
 
-            Debug.Log($"Spawning enemies: {amount}");
-
             List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
 
             _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));

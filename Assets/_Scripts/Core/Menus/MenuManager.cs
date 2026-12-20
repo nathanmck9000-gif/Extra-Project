@@ -25,6 +25,9 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         public OptionsMenu OptionsMenu { get; private set; }
 
         [field: SerializeField]
+        public AudioSettingsMenu AudioSettingsMenu { get; private set; }
+
+        [field: SerializeField]
         public GameOverMenu GameOverMenu { get; private set; }
 
         [field: SerializeField]

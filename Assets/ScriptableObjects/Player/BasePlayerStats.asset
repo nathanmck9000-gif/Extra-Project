@@ -14,3 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   MaxHP: 1
   BaseMoveSpeed: 5
+  ShootCooldown: 0
+  ShootSoundFX: {fileID: 8300000, guid: a5ed4fff7ab464a4c8fd3544c55097e2, type: 3}
+  ShootSoundVolume: 1
