@@ -25,15 +25,15 @@ namespace ArcadeShooter.Assets._Scripts.Enemies
         private int _hp;
 
 
-        private Vector3 DirectionToPlayer()
+        public void Initialize()
         {
-            return (_playerTransform.position - transform.position).normalized;
+            _hp = _stats.Health;
         }
 
 
-        private void Start()
+        private Vector3 DirectionToPlayer()
         {
-            _hp = _stats.Health;
+            return (_playerTransform.position - transform.position).normalized;
         }
 
 

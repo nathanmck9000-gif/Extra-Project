@@ -2,6 +2,7 @@ using ArcadeShooter.Assets._Scripts.Core.LoadingScreen;
 using ArcadeShooter.Assets._Scripts.Core.Menus;
 using ArcadeShooter.Assets._Scripts.Core.Level_Manager;
 using ArcadeShooter.Assets._Scripts.Core.Sounds;
+using ArcadeShooter.Assets._Scripts.Core.UI;
 using ArcadeShooter.Assets._Scripts.Input;
 using ArcadeShooter.Assets._Scripts.Enemies;
 using ArcadeShooter.Assets._Scripts.Players;
@@ -49,6 +50,9 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
 
         [SerializeField] private MusicManager _musicManagerPrefab;
         private MusicManager _musicManager;
+
+        [SerializeField] private UIManager _uIManagerPrefab;
+        private UIManager _uIManager;
 
         [SerializeField] private Camera _mainCameraPrefab;
         private Camera _mainCamera;
@@ -151,6 +155,7 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
                 actionOnGet: enemy =>
                 {
                     enemy.gameObject.SetActive(true);
+                    enemy.Initialize();
                     _activeEnemies.Add(enemy);
                 },
                 actionOnRelease: enemy =>
@@ -245,7 +250,9 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
         private void SetStartupPhase(StartupPhase phase)
         {
             CurrentStartupPhase = phase;
-            if (_logStartupPhases) Debug.Log($"[GameInitiator] Startup phase: {phase}", this);
+
+            if (_logStartupPhases)
+                Debug.Log($"[GameInitiator] Startup phase: {phase}", this);
         }
 
 
@@ -263,6 +270,7 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             Require(_menuManagerPrefab, nameof(_menuManagerPrefab));
             Require(_soundFXManagerPrefab, nameof(_soundFXManagerPrefab));
             Require(_musicManagerPrefab, nameof(_musicManagerPrefab));
+            Require(_uIManagerPrefab, nameof(_uIManagerPrefab));
 
             Require(_mainCameraPrefab, nameof(_mainCameraPrefab));
             //Require(_directionalLightPrefab, nameof(_directionalLightPrefab));
@@ -315,6 +323,8 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             _menuManager = Instantiate(_menuManagerPrefab);
             _soundFXManager = Instantiate(_soundFXManagerPrefab);
             _musicManager = Instantiate(_musicManagerPrefab);
+
+            _uIManager = Instantiate(_uIManagerPrefab);
         }
 
 
@@ -327,6 +337,7 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             Require(_eventSystem, nameof(_eventSystem));
             Require(_soundFXManager, nameof(_soundFXManager));
             Require(_musicManager, nameof(_musicManager));
+            Require(_uIManager, nameof(_uIManager));
 
 
             //if (!_mainMenuScene.IsValid() || !_mainMenuScene.isLoaded)
@@ -377,6 +388,7 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             //Injector.Instance.InjectAllDependenciesInScene(_mainMenuScene);
 
             Injector.Instance.InjectAndRegisterAsProvider(_menuManager);
+            Injector.Instance.Inject(_uIManager);
 
             //Injector.Instance.InjectAllDependenciesInScene(_gameScene);
         }
@@ -404,6 +416,7 @@ namespace ArcadeShooter.Assets._Scripts.GameInitiator
             _levelManager.Initialize();
             _soundFXManager.Initialize();
             _musicManager.Initialize();
+            _uIManager.Initialize();
         }
 
 

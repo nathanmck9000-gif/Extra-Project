@@ -1,8 +1,10 @@
+using ArcadeShooter.Assets._Scripts.Core.Menus;
 using ArcadeShooter.Assets._Scripts.Core.Sounds;
 using ArcadeShooter.Assets._Scripts.Input;
 using ArcadeShooter.Assets._Scripts.Projectiles;
 using DependencyInjection;
 using System;
+using System.Collections;
 using UnityEngine;
 
 namespace ArcadeShooter.Assets._Scripts.Players
@@ -12,17 +14,40 @@ namespace ArcadeShooter.Assets._Scripts.Players
         [SerializeField]
         private PlayerStats _playerStats;
 
+        public PlayerStats PlayerStats => _playerStats;
+
+        [SerializeField]
+        private MeshRenderer[] _visualMeshRenderers;
+
+        [SerializeField]
+        private BoxCollider _boxCollider;
+
         [Inject]
         private PlayerMovement _playerMovement;
 
         [Inject]
         private Camera _mainCamera;
 
+        public event Action OnPlayerTookDamage;
+
         public event Action OnPlayerDied;
+
+        public event Action OnPlayerReset;
 
         private int _hP;
 
+        public int HP => _hP;
+
         private float _moveSpeed;
+
+
+        private Coroutine _invulnCoroutine;
+
+        private float _invulnSeconds => _playerStats.InvulnerabilitySeconds;
+        private float _flashInterval => _playerStats.FlashInterval;
+        private float _elapsedSeconds;
+        private float _secondsSinceLastFlash;
+
 
 
         public void Initialize()
@@ -34,8 +59,22 @@ namespace ArcadeShooter.Assets._Scripts.Players
 
         public void ResetPlayer()
         {
+            if (_invulnCoroutine != null)
+            {
+                StopCoroutine(_invulnCoroutine);
+                _invulnCoroutine = null;
+            }
+
+            foreach (MeshRenderer meshRenderer in _visualMeshRenderers)
+                meshRenderer.enabled = true;
+
+            _boxCollider.enabled = true;
+
             transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+
             ResetStats();
+            OnPlayerReset?.Invoke();
+
         }
 
 
@@ -85,7 +124,7 @@ namespace ArcadeShooter.Assets._Scripts.Players
 
         private void Update()
         {
-            if (_playerMovement == null || InputManager.Instance == null)
+            if (_playerMovement == null || InputManager.Instance == null || MenuManager.Instance.ActiveMenu != null)
                 return;
 
             _playerMovement.Move(transform, InputManager.Instance.GetMoveInput(), _moveSpeed);
@@ -164,10 +203,53 @@ namespace ArcadeShooter.Assets._Scripts.Players
         {
             _hP -= amount;
 
-            Debug.Log($"Player took damage! Health: {_hP}");
+            OnPlayerTookDamage?.Invoke();
+
+            SoundFXManager.Instance.PlaySoundFXClip(_playerStats.HurtSoundFX, transform, _playerStats.HurtSoundVolume);
 
             if (_hP <= 0)
                 OnPlayerDied?.Invoke();
+
+            _elapsedSeconds = 0f;
+            _secondsSinceLastFlash = 0f;
+            _invulnCoroutine = StartCoroutine(InvulnerabilityCoroutine());
+        }
+
+
+        private IEnumerator InvulnerabilityCoroutine()
+        {
+            _boxCollider.enabled = false;
+
+            _elapsedSeconds += Time.deltaTime;
+            _secondsSinceLastFlash += Time.deltaTime;
+
+            while (_elapsedSeconds < _invulnSeconds)
+            {
+                _elapsedSeconds += Time.deltaTime;
+                _secondsSinceLastFlash += Time.deltaTime;
+
+                if (_secondsSinceLastFlash >= _flashInterval)
+                {
+                    _secondsSinceLastFlash = 0f;
+
+                    foreach (MeshRenderer meshRenderer in _visualMeshRenderers)
+                        meshRenderer.enabled = !meshRenderer.enabled;
+                }
+
+                yield return null;
+            }
+
+            _elapsedSeconds = 0f;
+            _secondsSinceLastFlash = 0f;
+
+            foreach (MeshRenderer meshRenderer in _visualMeshRenderers)
+            {
+                meshRenderer.enabled = true;
+            }
+
+            _boxCollider.enabled = true;
+
+            _invulnCoroutine = null;
         }
 
 

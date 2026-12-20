@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 
 namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
-    public class MenuManager : MonoBehaviour
+    public class MenuManager : MonoBehaviour, IDependencyProvider
     {
         public static MenuManager Instance { get; private set; }
 
@@ -200,6 +200,13 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
             else /*if (_activeMenu == PauseMenu || _activeMenu == OptionsMenu)*/
                 CloseAllMenus();
+        }
+
+
+        [Provide]
+        public MainMenu ProvideMainMenu()
+        {
+            return MainMenu;
         }
     }
 }

@@ -42,6 +42,11 @@ namespace ArcadeShooter.Assets._Scripts.Projectiles
                 target.OnProjectileHit(this);
                 BasicProjectile.Pool.Release(this);
             }
+
+            if (other.CompareTag("ProjectileDespawn"))
+            {
+                BasicProjectile.Pool.Release(this);
+            }
         }
 
 

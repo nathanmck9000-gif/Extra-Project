@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ec3c757367cf7b449cb8b09e1ae0312, type: 3}
   m_Name: BasePlayerStats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  MaxHP: 1
-  BaseMoveSpeed: 5
-  ShootCooldown: 0
-  ShootSoundFX: {fileID: 8300000, guid: a5ed4fff7ab464a4c8fd3544c55097e2, type: 3}
-  ShootSoundVolume: 1
+  <MaxHP>k__BackingField: 5
+  <HurtSoundFX>k__BackingField: {fileID: 8300000, guid: 239172b38a581794aba1bea578715bd0, type: 3}
+  <HurtSoundVolume>k__BackingField: 1
+  <InvulnerabilitySeconds>k__BackingField: 1.5
+  <FlashInterval>k__BackingField: 0.08
+  <BaseMoveSpeed>k__BackingField: 5
+  <ShootCooldown>k__BackingField: 0
+  <ShootSoundFX>k__BackingField: {fileID: 8300000, guid: a5ed4fff7ab464a4c8fd3544c55097e2, type: 3}
+  <ShootSoundVolume>k__BackingField: 1

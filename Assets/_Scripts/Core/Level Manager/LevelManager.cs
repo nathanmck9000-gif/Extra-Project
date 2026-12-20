@@ -26,7 +26,6 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
         {
             _player.OnPlayerDied += GameOver;
             _enemySpawner.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
-            Debug.Log("Level Manager initialized.");
         }
 
 
@@ -66,7 +65,6 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
 
         public void GameOver()
         {
-            Debug.Log("Game Over!");
             MenuManager.Instance.SetActiveMenu(MenuManager.Instance.GameOverMenu);
         }
 

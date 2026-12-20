@@ -5,13 +5,22 @@ namespace ArcadeShooter.Assets._Scripts.Players
     [CreateAssetMenu(fileName = "PlayerStats", menuName = "ScriptableObjects/PlayerStats")]
     public class PlayerStats : ScriptableObject
     {
-        public int MaxHP;
+        [Header("HP")]
+        [field: SerializeField] public int MaxHP { get; private set; } = 5;
+        [field: SerializeField] public AudioClip HurtSoundFX { get; private set; }
+        [field: SerializeField] public float HurtSoundVolume { get; private set; } = 1f;
 
-        public float BaseMoveSpeed;
+        [Header("Invulnerability")]
+        [field: SerializeField] public float InvulnerabilitySeconds { get; private set; } = 2f;
+        [field: SerializeField] public float FlashInterval { get; private set; } = 0.2f;
+
+
+        [Header("Movement")]
+        [field: SerializeField] public float BaseMoveSpeed { get; private set; } = 5f;
 
         [Header("Shooting")]
-        public float ShootCooldown;
-        public AudioClip ShootSoundFX;
-        public float ShootSoundVolume = 1f;
+        [field: SerializeField] public float ShootCooldown { get; private set; }             // Currently Unused
+        [field: SerializeField] public AudioClip ShootSoundFX { get; private set; }
+        [field: SerializeField] public float ShootSoundVolume { get; private set; } = 1f;
     }
 }

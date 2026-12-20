@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9416d0d54d0174181f14d421d17676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInitiator
-  _logStartupPhases: 1
+  _logStartupPhases: 0
   _playerPrefab: {fileID: 5405659248990893296, guid: c5df0800921f4c146a5ff68f86596071, type: 3}
   _enemyPrefab: {fileID: 7525271643272449714, guid: 099960b3eff50374994b85243a84f642, type: 3}
   _enemySpawnIndicatorPrefab: {fileID: 6766011107010601557, guid: fc94b10f32ba29447ada230c390ac704, type: 3}
@@ -159,6 +159,7 @@ MonoBehaviour:
   _menuManagerPrefab: {fileID: 4928313239696311722, guid: 70a7a4de8efd7f14a829f81c9f31205e, type: 3}
   _soundFXManagerPrefab: {fileID: 2578006619268917218, guid: 9a39c08b81b804e43b1957bbd7ba994c, type: 3}
   _musicManagerPrefab: {fileID: 6190643990731639594, guid: 0556389913455b844ab41ed7f5a1a61b, type: 3}
+  _uIManagerPrefab: {fileID: 7344953517534992064, guid: 37f526e34c4f4674f9b8f6a4e3b9eced, type: 3}
   _mainCameraPrefab: {fileID: 1515518841762606311, guid: e4bb548b85a26b44ab4e108361be9506, type: 3}
   _eventSystemPrefab: {fileID: 4204621522197760325, guid: c4b03a1d4c4165442a7d4ccaaf7bc0dc, type: 3}
   _collectionCheck: 1

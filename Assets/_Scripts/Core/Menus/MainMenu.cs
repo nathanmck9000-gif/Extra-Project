@@ -3,6 +3,7 @@ using ArcadeShooter.Assets._Scripts.Enemies;
 using ArcadeShooter.Assets._Scripts.Players;
 using Cysharp.Threading.Tasks;
 using DependencyInjection;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -27,6 +28,9 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         [Inject]
         private LevelManager _levelManager;
+
+
+        public event Action OnGameStarted;
 
 
         private Scene _gameScene;
@@ -83,6 +87,8 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
             _player.Initialize();
             _levelManager.BeginGame();
+
+            OnGameStarted?.Invoke();
 
             #region HandleGameSceneLoading(), MoveObjectsToGameScene(), & SetGameObjectsActive()
             async UniTask HandleGameSceneLoading()
