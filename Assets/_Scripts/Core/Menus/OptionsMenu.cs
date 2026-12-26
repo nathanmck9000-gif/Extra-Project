@@ -5,32 +5,32 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     public class OptionsMenu : Menu
     {
         [SerializeField]
-        private Canvas _pauseCanvas;
+        private GameObject _visual;
 
-        protected override Canvas Canvas => _pauseCanvas;
+        protected override GameObject Visual => _visual;
 
 
         public void OpenKeyboardAndMouseInputRebindMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.KeyboardAndMouseInputRebindMenu);
+            MenuManager.PushMenu(MenuManager.KeyboardAndMouseInputRebindMenu);
         }
 
 
         public void OpenGamepadInputRebindMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.GamepadInputRebindMenu);
+            MenuManager.PushMenu(MenuManager.GamepadInputRebindMenu);
         }
 
 
         public void OpenAudioSettingsMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.AudioSettingsMenu);
+            MenuManager.PushMenu(MenuManager.AudioSettingsMenu);
         }
 
 
         public void GoBack()
         {
-            MenuManager.Instance.GoBack();
+            MenuManager.GoBack();
         }
     }
 }

@@ -13,9 +13,9 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     public class MainMenu : Menu
     {
         [SerializeField]
-        private Canvas _mainMenuCanvas;
+        private GameObject _visual;
 
-        protected override Canvas Canvas => _mainMenuCanvas;
+        protected override GameObject Visual => _visual;
 
         [SerializeField]
         private Button _startGameButton;
@@ -33,9 +33,6 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         public event Action OnGameStarted;
 
 
-        private Scene _gameScene;
-
-
         public override void Initialize()
         {
             base.Initialize();
@@ -45,12 +42,12 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         }
 
 
-        public override void OpenMenu()
+        public override void OpenMenu(Menu menu)
         {
             if (_startGameButton == null)
                 throw new System.InvalidOperationException("Start Game Button is not assigned for: " + nameof(MainMenu));
 
-            base.OpenMenu();
+            base.OpenMenu(this);
         }
 
 
@@ -64,7 +61,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         public void OpenOptionsMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.OptionsMenu);
+            MenuManager.PushMenu(MenuManager.OptionsMenu);
         }
 
 
@@ -78,12 +75,12 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         {
             // Logic to start the game, e.g., load the first level
 
-            await HandleGameSceneLoading();
+            Scene gameScene = await HandleGameSceneLoading();
 
-            MoveObjectsToGameScene();
+            MoveObjectsToGameScene(gameScene);
             SetGameObjectsActive();
 
-            MenuManager.Instance.SetActiveMenu(null);
+            MenuManager.SetActiveMenu(null);
 
             _player.Initialize();
             _levelManager.BeginGame();
@@ -91,23 +88,26 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
             OnGameStarted?.Invoke();
 
             #region HandleGameSceneLoading(), MoveObjectsToGameScene(), & SetGameObjectsActive()
-            async UniTask HandleGameSceneLoading()
+            async UniTask<Scene> HandleGameSceneLoading()
             {
                 await SceneManager.LoadSceneAsync("GameScene", LoadSceneMode.Additive);
-                _gameScene = SceneManager.GetSceneByName("GameScene");
 
-                if (!_gameScene.IsValid() || !_gameScene.isLoaded)
+                Scene gameScene = SceneManager.GetSceneByName("GameScene");
+
+                if (!gameScene.IsValid() || !gameScene.isLoaded)
                     throw new System.InvalidOperationException("GameScene failed to load.");
 
-                SceneManager.SetActiveScene(_gameScene);
+                SceneManager.SetActiveScene(gameScene);
+
+                return gameScene;
             }
 
 
-            void MoveObjectsToGameScene()
+            void MoveObjectsToGameScene(Scene gameScene)
             {
-                SceneManager.MoveGameObjectToScene(_player.gameObject, _gameScene);
-                SceneManager.MoveGameObjectToScene(_enemySpawner.gameObject, _gameScene);
-                SceneManager.MoveGameObjectToScene(_levelManager.gameObject, _gameScene);
+                SceneManager.MoveGameObjectToScene(_player.gameObject, gameScene);
+                SceneManager.MoveGameObjectToScene(_enemySpawner.gameObject, gameScene);
+                SceneManager.MoveGameObjectToScene(_levelManager.gameObject, gameScene);
             }
 
 

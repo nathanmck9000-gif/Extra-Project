@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 
 namespace ArcadeShooter.Assets._Scripts.Input
 {
@@ -27,7 +25,7 @@ namespace ArcadeShooter.Assets._Scripts.Input
         public event Action OnPausePressed;
         public event Action OnBackPressed;
 
-        private InputSystemUIInputModule _uiModule;
+        public event Action<InputMode> OnInputModeChanged;
 
         private const float InputActivityThreshold = 0.01f;
 
@@ -60,16 +58,12 @@ namespace ArcadeShooter.Assets._Scripts.Input
         }
 
 
-        public static void Initialize(EventSystem eventSystem)
+        public static void Initialize()
         {
-            if (eventSystem == null)
-                throw new ArgumentNullException(nameof(eventSystem));
-
             Instance?.Dispose();
 
             Instance = new InputManager();
 
-            Instance.ConfigureUIInputModule(eventSystem);
             Instance.SwitchToUIInputMode();
             //Instance.LogInputState("After InputManager.Initialize");
         }
@@ -82,9 +76,8 @@ namespace ArcadeShooter.Assets._Scripts.Input
             Debug.Log(
                 $"{stage} | Mode: {CurrentMode} | " +
                 $"UI Map: {_inputActions.UI.enabled} | " +
-                $"Back: {back?.enabled} | " +
-                $"UI Module: {_uiModule?.enabled}"
-            );
+                $"Back: {back?.enabled} | "
+                );
 
             if (back != null)
             {
@@ -179,26 +172,12 @@ namespace ArcadeShooter.Assets._Scripts.Input
         }
 
 
-        private void ConfigureUIInputModule(EventSystem eventSystem)
-        {
-            if (eventSystem == null)
-                throw new ArgumentNullException(nameof(eventSystem));
-
-            _uiModule = eventSystem.GetComponent<InputSystemUIInputModule>();
-
-            if (_uiModule == null)
-                throw new InvalidOperationException("EventSystem requires InputSystemUIInputModule.");
-
-            _uiModule.actionsAsset = _inputActions.asset;
-        }
-
-
         public void SwitchToUIInputMode()
         {
             DisablePlayerInputActions();
             EnableUIInputActions();
 
-            CurrentMode = InputMode.UI;
+            SetInputMode(InputMode.UI);
         }
 
         public void SwitchToPlayerInputMode()
@@ -206,7 +185,7 @@ namespace ArcadeShooter.Assets._Scripts.Input
             DisableUIInputActions();
             EnablePlayerInputActions();
 
-            CurrentMode = InputMode.Player;
+            SetInputMode(InputMode.Player);
         }
 
         public void DisableAllInput()
@@ -214,7 +193,17 @@ namespace ArcadeShooter.Assets._Scripts.Input
             DisableUIInputActions();
             DisablePlayerInputActions();
 
-            CurrentMode = InputMode.None;
+            SetInputMode(InputMode.None);
+        }
+
+        private void SetInputMode(InputMode mode)
+        {
+            if (CurrentMode == mode)
+                return;
+
+            CurrentMode = mode;
+
+            OnInputModeChanged?.Invoke(CurrentMode);
         }
 
 
@@ -222,17 +211,11 @@ namespace ArcadeShooter.Assets._Scripts.Input
         {
             if (!_inputActions.UI.enabled)
                 _inputActions.UI.Enable();
-
-            if (_uiModule != null && !_uiModule.enabled)
-                _uiModule.enabled = true;
         }
 
 
         private void DisableUIInputActions()
         {
-            if (_uiModule != null && _uiModule.enabled)
-                _uiModule.enabled = false;
-
             if (_inputActions.UI.enabled)
                 _inputActions.UI.Disable();
         }
@@ -282,9 +265,6 @@ namespace ArcadeShooter.Assets._Scripts.Input
 
             _inputActions.Player.Disable();
             _inputActions.UI.Disable();
-
-            if (_uiModule != null)
-                _uiModule.enabled = false;
 
             _inputActions.Dispose();
 

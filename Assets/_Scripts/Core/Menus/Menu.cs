@@ -6,35 +6,46 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public abstract class Menu : MonoBehaviour
     {
-        protected abstract Canvas Canvas { get; }
+        [Inject]
+        protected MenuManager MenuManager { get; private set; }
 
         [Inject]
-        protected EventSystem EventSystem;
+        protected Canvas Canvas { get; private set; }
+
+        [Inject]
+        protected EventSystem EventSystem { get; private set; }
+
+
+        protected abstract GameObject Visual { get; }
+
 
 
         public virtual void Initialize()
         {
-            if (EventSystem == null)
-                throw new System.InvalidOperationException($"EventSystem dependency was not injected into: {name}");
+            if (MenuManager == null)
+                throw new System.NullReferenceException($"{name} was not initialized with a MenuManager reference");
 
             if (Canvas == null)
                 throw new System.InvalidOperationException($"Canvas reference is missing from menu: {name}");
 
-            Canvas.gameObject.SetActive(false);
+            if (EventSystem == null)
+                throw new System.InvalidOperationException($"EventSystem dependency was not injected into: {name}");
+
+            Visual.SetActive(false);
         }
 
 
-        public virtual void OpenMenu()
+        public virtual void OpenMenu(Menu menu)
         {
-            Canvas.gameObject.SetActive(true);
+            menu.Visual.SetActive(true);
             MenuScreenNavigation.SelectFirst(Canvas, EventSystem);
         }
 
 
-        public virtual void CloseMenu()
+        public virtual void CloseMenu(Menu menu)
         {
-            Canvas.gameObject.SetActive(false);
             MenuScreenNavigation.ClearSelection(EventSystem);
+            menu.Visual.SetActive(false);
         }
     }
 }

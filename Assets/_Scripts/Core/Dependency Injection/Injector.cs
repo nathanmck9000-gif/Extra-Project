@@ -86,7 +86,7 @@ namespace DependencyInjection
 
                 foreach (var injectableField in injectableFields)
                 {
-                    if (injectableField.GetValue(instance) != null) 
+                    if (injectableField.GetValue(instance) != null && !injectableField.FieldType.IsValueType) 
                     {
                         Debug.LogWarning($"[Injector] Field '{injectableField.Name}' of class '{type.Name}' has already been injected.");
                         continue;
@@ -105,22 +105,30 @@ namespace DependencyInjection
 
             void HandlePropertyInjections()
             {
-                var injectableProperties = type.GetProperties(k_bindingFlags)
-                    .Where(member => Attribute.IsDefined(member, typeof(InjectAttribute)));
+                var injectableProperties = GetPropertiesInHierarchy(type)
+                    .Where(property => Attribute.IsDefined(property, typeof(InjectAttribute), false));
 
                 foreach (var injectableProperty in injectableProperties)
                 {
-                    if (injectableProperty.GetValue(instance) != null)
+                    if (injectableProperty.GetValue(instance) != null && !injectableProperty.PropertyType.IsValueType)
                     {
                         Debug.LogWarning($"[Injector] Field '{injectableProperty.Name}' of class '{type.Name}' has already been injected.");
                         continue;
                     }
 
+                    var setter = injectableProperty.GetSetMethod(true)
+                        ?? throw new InvalidOperationException(
+                            $"[Injector] Cannot inject property '{injectableProperty.Name}' " +
+                            $"declared in '{injectableProperty.DeclaringType.Name}' " +
+                            $"because it does not have a setter."
+                        );
+
                     var propertyType = injectableProperty.PropertyType;
+
                     var resolvedInstance = Resolve(propertyType)
                         ?? throw new Exception($"Failed to Inject {propertyType.Name} into {type.Name}");
 
-                    injectableProperty.SetValue(instance, resolvedInstance);
+                    setter.Invoke(instance, new object[] { resolvedInstance });
 
                     if (_showDebugMessages)
                         Debug.Log($"Property {propertyType.Name} Injected into {type.Name}");
@@ -163,7 +171,26 @@ namespace DependencyInjection
         }
 
 
-        public void InjectAllDependenciesInScene(Scene scene)
+        private static IEnumerable<PropertyInfo> GetPropertiesInHierarchy(Type type)
+        {
+            while (type != null)
+            {
+                // "BindingFlags.DeclaredOnly"
+                // ensures that we're retrieving the properties declared by each individual class,
+                // rather than relying on reflection to find inherited properties.
+                var properties = type.GetProperties(k_bindingFlags | BindingFlags.DeclaredOnly);
+
+                foreach (var property in properties)
+                {
+                    yield return property;
+                }
+
+                type = type.BaseType;
+            }
+        }
+
+
+        public void InjectAllDependenciesAndRegisterAllProvidersInScene(Scene scene)
         {
             var monoBehaviours = FindMonoBehavioursInScene(scene);
 
@@ -208,6 +235,11 @@ namespace DependencyInjection
             {
                 RegisterAsDependencyProvider(provider);
             }
+            else if (instance is not IDependencyProvider)
+            {
+                Debug.LogError($"Attempted to 'InjectAndRegisterAsProvider({instance})'" +
+                    $"but object '{instance}' is not marked as an IDependencyProvider");
+            }
         }
 
 
@@ -242,7 +274,7 @@ namespace DependencyInjection
 
             ///// Properties /////
             var invalidDependenciesProperties = monoBehaviours
-                .SelectMany(mb => mb.GetType().GetProperties(k_bindingFlags), (mb, property) => new { mb, property })
+                .SelectMany(mb => GetPropertiesInHierarchy(mb.GetType()), (mb, property) => new { mb, property })
                 .Where(t => Attribute.IsDefined(t.property, typeof(InjectAttribute)))
                 .Where(t => !providedDependencies.Contains(t.property.PropertyType) && t.property.GetValue(t.mb) == null)
                 .Select(t =>
@@ -306,8 +338,8 @@ namespace DependencyInjection
                 }
 
                 ///// Properties /////
-                var injectableProperties = type.GetProperties(k_bindingFlags)
-                    .Where(member => Attribute.IsDefined(member, typeof(InjectAttribute)));
+                var injectableProperties = GetPropertiesInHierarchy(type)
+                    .Where(property => Attribute.IsDefined(property, typeof(InjectAttribute), false));
 
                 foreach (var injectableProperty in injectableProperties)
                 {

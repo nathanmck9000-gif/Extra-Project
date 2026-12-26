@@ -14,6 +14,9 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
         [Inject]
         private Player _player;
 
+        [Inject]
+        private MenuManager _menuManager;
+
         private int _currentLevel = 1;
 
 
@@ -36,7 +39,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
             _player.ResetPlayer();
             _enemySpawner.ResetSpawner();
 
-            MenuManager.Instance.SetActiveMenu(null);
+            _menuManager.SetActiveMenu(null);
 
             StartNextLevel();
         }
@@ -65,7 +68,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Level_Manager
 
         public void GameOver()
         {
-            MenuManager.Instance.SetActiveMenu(MenuManager.Instance.GameOverMenu);
+            _menuManager.SetActiveMenu(_menuManager.GameOverMenu);
         }
 
 

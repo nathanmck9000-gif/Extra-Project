@@ -9,11 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Initiator/InitiatorScene.unity
     guid: fba3f5833b75bf94fbc429e797c8efcc
   - enabled: 1
-    path: Assets/Scenes/UI/MainMenuScene.unity
-    guid: be2444464cb1f3e4784e30ac2b3a920a
-  - enabled: 1
     path: Assets/Scenes/Game/GameScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/UI/UIScene.unity
+    guid: d707d0fe486897c4dbdc6e26475597a9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -6,14 +6,13 @@ using UnityEngine.EventSystems;
 
 namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
-    public class MenuManager : MonoBehaviour, IDependencyProvider
+    public class MenuManager : MonoBehaviour
     {
-        public static MenuManager Instance { get; private set; }
+        [field: SerializeField]
+        public Canvas Canvas { get; private set; }
 
-        [Inject]
-        public EventSystem EventSystem { get; set; }
-
-        private Menu[] _menus;
+        [field: SerializeField]
+        public EventSystem EventSystem { get; private set; }
 
         [field: SerializeField]
         public MainMenu MainMenu { get; private set; }
@@ -37,11 +36,13 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
         public InputRebindMenu GamepadInputRebindMenu { get; private set; }
 
 
+        private Menu[] _menus;
+
+        private Menu _activeMenu;
         public Menu ActiveMenu => _activeMenu;
 
         public bool IsMenuOpen => _activeMenu != null;
 
-        private Menu _activeMenu;
 
         // Stores menus that can be returned to using Back.
         private readonly Stack<Menu> _menuHistory = new();
@@ -49,16 +50,10 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         public void Initialize()
         {
-            if (Instance != null && Instance != this)
-            {
-                Debug.LogWarning("Multiple MenuManagers detected.");
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-
             _menus = GetComponentsInChildren<Menu>(true);
+
+            Canvas.gameObject.SetActive(true);
+
 
             InjectMenus();
             InitializeMenus();
@@ -93,16 +88,11 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         private void OnDestroy()
         {
-            if (Instance != this)
-                return;
-
             if (InputManager.Instance != null)
             {
                 InputManager.Instance.OnPausePressed -= TogglePauseMenu;
                 InputManager.Instance.OnBackPressed -= GoBack;
             }
-
-            Instance = null;
         }
 
 
@@ -117,7 +107,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
             if (menu != null)
             {
                 _activeMenu = menu;
-                _activeMenu.OpenMenu();
+                _activeMenu.OpenMenu(menu);
             }
 
             ToggleInputAndTimeScale();
@@ -136,7 +126,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
             CloseCurrentMenu();
 
             _activeMenu = menu;
-            _activeMenu.OpenMenu();
+            _activeMenu.OpenMenu(menu);
 
             ToggleInputAndTimeScale();
         }
@@ -157,7 +147,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
             CloseCurrentMenu();
 
             _activeMenu = _menuHistory.Pop();
-            _activeMenu.OpenMenu();
+            _activeMenu.OpenMenu(_activeMenu);
 
             ToggleInputAndTimeScale();
         }
@@ -175,7 +165,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
             if (_activeMenu == null)
                 return;
 
-            _activeMenu.CloseMenu();
+            _activeMenu.CloseMenu(_activeMenu);
             _activeMenu = null;
         }
 
@@ -200,13 +190,6 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
             else /*if (_activeMenu == PauseMenu || _activeMenu == OptionsMenu)*/
                 CloseAllMenus();
-        }
-
-
-        [Provide]
-        public MainMenu ProvideMainMenu()
-        {
-            return MainMenu;
         }
     }
 }

@@ -10,12 +10,15 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     {
         public static GameObject SelectFirst(Canvas canvas, EventSystem eventSystem, Selectable preferred = null)
         {
-            if (canvas == null) throw new ArgumentNullException(nameof(canvas));
-            if (eventSystem == null) throw new ArgumentNullException(nameof(eventSystem));
+            if (canvas == null)
+                throw new ArgumentNullException(nameof(canvas));
+
+            if (eventSystem == null)
+                throw new ArgumentNullException(nameof(eventSystem));
 
             var target = preferred != null && preferred.IsInteractable() && preferred.gameObject.activeInHierarchy
                 ? preferred
-                : Array.Find(canvas.GetComponentsInChildren<Selectable>(false), item => item != null && item.IsInteractable());
+                : Array.Find(canvas.GetComponentsInChildren<Selectable>(true), item => item != null && item.IsInteractable());
 
             if (target == null)
                 throw new InvalidOperationException($"Menu '{canvas.name}' has no active interactable Selectable.");

@@ -8,15 +8,13 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 {
     public class InputRebindMenu : Menu
     {
+        [SerializeField]
+        private GameObject _visual;
+
+        protected override GameObject Visual => _visual;
+
+
         private InputActionAsset ActionsAsset => InputManager.Instance.ActionsAsset;
-
-        [SerializeField]
-        private MenuManager _menuManager;
-
-        [SerializeField]
-        private Canvas _inputRebindCanvas;
-
-        protected override Canvas Canvas => _inputRebindCanvas;
 
 
         // Holds the runtime-created action references so that
@@ -111,7 +109,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         public void GoBack()
         {
-            MenuManager.Instance.GoBack();
+            MenuManager.GoBack();
         }
 
 

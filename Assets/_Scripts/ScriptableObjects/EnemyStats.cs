@@ -10,5 +10,7 @@ namespace ArcadeShooter.Assets._Scripts.Enemies
         public int Health;
 
         public int Damage;
+
+        public int Score;
     }
 }

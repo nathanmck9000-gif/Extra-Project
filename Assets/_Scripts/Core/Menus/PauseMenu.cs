@@ -5,20 +5,20 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     public class PauseMenu : Menu
     {
         [SerializeField]
-        private Canvas _pauseCanvas;
+        private GameObject _visual;
 
-        protected override Canvas Canvas => _pauseCanvas;
+        protected override GameObject Visual => _visual;
 
 
         public void ResumeGame()
         {
-            MenuManager.Instance.CloseAllMenus();
+            MenuManager.CloseAllMenus();
         }
 
 
         public void OpenOptionsMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.OptionsMenu);
+            MenuManager.PushMenu(MenuManager.OptionsMenu);
         }
 
 

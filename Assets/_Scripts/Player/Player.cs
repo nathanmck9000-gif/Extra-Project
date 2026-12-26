@@ -28,6 +28,9 @@ namespace ArcadeShooter.Assets._Scripts.Players
         [Inject]
         private Camera _mainCamera;
 
+        [Inject]
+        private MenuManager _menuManager;
+
         public event Action OnPlayerTookDamage;
 
         public event Action OnPlayerDied;
@@ -124,7 +127,7 @@ namespace ArcadeShooter.Assets._Scripts.Players
 
         private void Update()
         {
-            if (_playerMovement == null || InputManager.Instance == null || MenuManager.Instance.ActiveMenu != null)
+            if (_playerMovement == null || InputManager.Instance == null || _menuManager.ActiveMenu != null)
                 return;
 
             _playerMovement.Move(transform, InputManager.Instance.GetMoveInput(), _moveSpeed);

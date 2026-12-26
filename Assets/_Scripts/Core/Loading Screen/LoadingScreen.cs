@@ -5,12 +5,16 @@ namespace ArcadeShooter.Assets._Scripts.Core.LoadingScreen
 {
     public class LoadingScreen : MonoBehaviour
     {
-        [SerializeField] private Slider _loadingBarSlider;
+        [SerializeField]
+        private Canvas _canvas;
+
+        [SerializeField]
+        private Slider _loadingBarSlider;
 
 
         public void Show()
         {
-            gameObject.SetActive(true);
+            _canvas.gameObject.SetActive(true);
         }
 
 
@@ -22,7 +26,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.LoadingScreen
 
         public void Hide()
         {
-            gameObject.SetActive(false);
+            _canvas.gameObject.SetActive(false);
         }
 
         public void DestroyInstance()

@@ -7,9 +7,10 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     public class GameOverMenu : Menu
     {
         [SerializeField]
-        private Canvas _gameOverCanvas;
+        private GameObject _visual;
 
-        protected override Canvas Canvas => _gameOverCanvas;
+        protected override GameObject Visual => _visual;
+
 
         [Inject]
         private LevelManager _levelManager;
@@ -25,13 +26,13 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         public void OpenOptionsMenu()
         {
-            MenuManager.Instance.PushMenu(MenuManager.Instance.OptionsMenu);
+            MenuManager.PushMenu(MenuManager.OptionsMenu);
         }
 
 
         public void QuitToMainMenu()
         {
-            MenuManager.Instance.SetActiveMenu(MenuManager.Instance.MainMenu);
+            MenuManager.SetActiveMenu(MenuManager.MainMenu);
         }
 
     }

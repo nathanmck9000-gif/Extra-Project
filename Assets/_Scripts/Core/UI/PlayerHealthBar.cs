@@ -10,6 +10,9 @@ namespace ArcadeShooter.Assets._Scripts.Core.UI
         [SerializeField]
         private Slider _slider;
 
+        [field: SerializeField]
+        public GameObject Visual { get; private set; }
+
         [Inject]
         private Player _player;
 

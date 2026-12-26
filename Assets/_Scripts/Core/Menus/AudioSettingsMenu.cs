@@ -6,9 +6,10 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
     public class AudioSettingsMenu : Menu
     {
         [SerializeField]
-        private Canvas _audioSettingsCanvas;
+        private GameObject _visual;
 
-        protected override Canvas Canvas => _audioSettingsCanvas;
+        protected override GameObject Visual => _visual;
+
 
         [SerializeField]
         private AudioMixer _audioMixer;
@@ -34,7 +35,7 @@ namespace ArcadeShooter.Assets._Scripts.Core.Menus
 
         public void GoBack()
         {
-            MenuManager.Instance.GoBack();
+            MenuManager.GoBack();
         }
 
 
