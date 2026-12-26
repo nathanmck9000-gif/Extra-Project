@@ -37,7 +37,7 @@ namespace DependencyInjection
             if (provider == null)
                 throw new ArgumentNullException(nameof(provider));
 
-            var methods = provider.GetType().GetMethods(k_bindingFlags);
+            var methods = GetMethodsInHierarchy(provider.GetType());
 
             foreach (var method in methods)
             {
@@ -81,8 +81,8 @@ namespace DependencyInjection
             #region HandleFieldInjections(), HandlePropertyInjections(), HandleMethodInjections()
             void HandleFieldInjections()
             {
-                var injectableFields = type.GetFields(k_bindingFlags)
-                    .Where(member => Attribute.IsDefined(member, typeof(InjectAttribute)));
+                var injectableFields = GetFieldsInHierarchy(type)
+                    .Where(field => Attribute.IsDefined(field, typeof(InjectAttribute), false));
 
                 foreach (var injectableField in injectableFields)
                 {
@@ -93,6 +93,7 @@ namespace DependencyInjection
                     }
 
                     var fieldType = injectableField.FieldType;
+
                     var resolvedInstance = Resolve(fieldType)
                         ?? throw new Exception($"Failed to Inject {fieldType.Name} into {type.Name}");
 
@@ -137,8 +138,9 @@ namespace DependencyInjection
 
             void HandleMethodInjections()
             {
-                var injectableMethods = type.GetMethods(k_bindingFlags)
-                    .Where(member => Attribute.IsDefined(member, typeof(InjectAttribute)));
+
+                var injectableMethods = GetMethodsInHierarchy(type)
+                    .Where(method => Attribute.IsDefined(method, typeof(InjectAttribute), false));
 
                 foreach (var injectableMethod in injectableMethods)
                 {
@@ -171,13 +173,28 @@ namespace DependencyInjection
         }
 
 
+        #region static GetFieldsInHierarchy(), static GetPropertiesInHierarchy(), & static GetMethodsInHierarchy()
+
+        private static IEnumerable<FieldInfo> GetFieldsInHierarchy(Type type)
+        {
+            while (type != null)
+            {
+                var fields = type.GetFields(k_bindingFlags | BindingFlags.DeclaredOnly);
+
+                foreach (var field in fields)
+                {
+                    yield return field;
+                }
+
+                type = type.BaseType;
+            }
+        }
+
+
         private static IEnumerable<PropertyInfo> GetPropertiesInHierarchy(Type type)
         {
             while (type != null)
             {
-                // "BindingFlags.DeclaredOnly"
-                // ensures that we're retrieving the properties declared by each individual class,
-                // rather than relying on reflection to find inherited properties.
                 var properties = type.GetProperties(k_bindingFlags | BindingFlags.DeclaredOnly);
 
                 foreach (var property in properties)
@@ -188,6 +205,23 @@ namespace DependencyInjection
                 type = type.BaseType;
             }
         }
+
+
+        private static IEnumerable<MethodInfo> GetMethodsInHierarchy(Type type)
+        {
+            while (type != null)
+            {
+                var methods = type.GetMethods(k_bindingFlags | BindingFlags.DeclaredOnly);
+
+                foreach (var method in methods)
+                {
+                    yield return method;
+                }
+
+                type = type.BaseType;
+            }
+        }
+        #endregion
 
 
         public void InjectAllDependenciesAndRegisterAllProvidersInScene(Scene scene)
@@ -266,7 +300,7 @@ namespace DependencyInjection
 
             ///// Fields /////
             var invalidDependencyFields = monoBehaviours
-                .SelectMany(mb => mb.GetType().GetFields(k_bindingFlags), (mb, field) => new { mb, field })
+                .SelectMany(mb => GetFieldsInHierarchy(mb.GetType()), (mb, field) => new { mb, field })
                 .Where(t => Attribute.IsDefined(t.field, typeof(InjectAttribute)))
                 .Where(t => !providedDependencies.Contains(t.field.FieldType) && t.field.GetValue(t.mb) == null)
                 .Select(t => 
@@ -329,7 +363,7 @@ namespace DependencyInjection
                 var type = monoBehaviour.GetType();
 
                 ///// Fields /////
-                var injectableFields = type.GetFields(k_bindingFlags)
+                var injectableFields = GetFieldsInHierarchy(type)
                     .Where(member => Attribute.IsDefined(member, typeof(InjectAttribute)));
 
                 foreach (var injectableField in injectableFields)
