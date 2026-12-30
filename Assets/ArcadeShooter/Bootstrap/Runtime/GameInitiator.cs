@@ -60,9 +60,6 @@ namespace ArcadeShooter.Bootstrap
         [SerializeField] private LevelManager _levelManagerPrefab;
         private LevelManager _levelManager;
 
-        //[SerializeField] private MenuManager _menuManagerPrefab;
-        //private MenuManager _menuManager;
-
         [SerializeField] private SoundFXManager _soundFXManagerPrefab;
         private SoundFXManager _soundFXManager;
 
@@ -74,22 +71,13 @@ namespace ArcadeShooter.Bootstrap
         [SerializeField] private Camera _mainCameraPrefab;
         private Camera _mainCamera;
 
-        //[SerializeField] private GameObject _directionalLightPrefab;
-        //private GameObject _directionalLight;
-
-        //[SerializeField] private GameObject _eventSystemPrefab;
-        //private GameObject _eventSystem;
-
-
         private List<Enemy> _activeEnemies = new();
 
-
         private Scene _uIScene;
-        //private Scene _gameScene;
-
 
         //[SerializeField] private LevelUI _levelUIPrefab;
         //private LevelUI _levelUI;
+
 
         #region Dependencies Provided
         [Provide]
@@ -332,12 +320,10 @@ namespace ArcadeShooter.Bootstrap
             Require(_levelManagerPrefab, nameof(_levelManagerPrefab));
 
             Require(_loadingScreenPrefab, nameof(_loadingScreenPrefab));
-            //Require(_menuManagerPrefab, nameof(_menuManagerPrefab));
             Require(_soundFXManagerPrefab, nameof(_soundFXManagerPrefab));
             Require(_musicManagerPrefab, nameof(_musicManagerPrefab));
 
             Require(_mainCameraPrefab, nameof(_mainCameraPrefab));
-            //Require(_directionalLightPrefab, nameof(_directionalLightPrefab));
         }
 
         private static void Require(Object value, string fieldName)
@@ -372,7 +358,6 @@ namespace ArcadeShooter.Bootstrap
         private void CreateRuntimeObjects()
         {
             _mainCamera = Instantiate(_mainCameraPrefab);
-            //_directionalLight = Instantiate(_directionalLightPrefab);
 
             _player = Instantiate(_playerPrefab);
             _player.gameObject.SetActive(false);
@@ -383,7 +368,6 @@ namespace ArcadeShooter.Bootstrap
             _levelManager = Instantiate(_levelManagerPrefab);
             _levelManager.gameObject.SetActive(false);
 
-            //_menuManager = Instantiate(_menuManagerPrefab);
             _soundFXManager = Instantiate(_soundFXManagerPrefab);
             _musicManager = Instantiate(_musicManagerPrefab);
 
@@ -397,7 +381,6 @@ namespace ArcadeShooter.Bootstrap
             Require(_player, nameof(_player));
             Require(_enemySpawner, nameof(_enemySpawner));
             Require(_levelManager, nameof(_levelManager));
-            //Require(_menuManager, nameof(_menuManager));
             Require(_soundFXManager, nameof(_soundFXManager));
             Require(_musicManager, nameof(_musicManager));
             Require(_gameSessionCoordinator, nameof(_gameSessionCoordinator));
@@ -469,11 +452,7 @@ namespace ArcadeShooter.Bootstrap
             _musicManager.Initialize();
             _levelManager.Initialize();
 
-            _gameSessionCoordinator.Initialize(
-                _player,
-                _enemySpawner,
-                _levelManager,
-                _uIManager.MenuManager);
+            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager);
 
             _uIManager.Initialize();
         }

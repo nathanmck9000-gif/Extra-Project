@@ -428,6 +428,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerHealthBar
       objectReference: {fileID: 0}
+    - target: {fileID: 3700199192527788587, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700199192527788587, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700199192527788587, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700199192527788587, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 4921585057540408418, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -515,6 +531,38 @@ PrefabInstance:
     - target: {fileID: 4932985401707440482, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4932985401707440482, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4932985401707440482, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4932985401707440482, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4932985401707440482, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545089179500833741, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545089179500833741, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545089179500833741, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545089179500833741, guid: 1b262c3ca6b10684cb25c64b32931bd1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

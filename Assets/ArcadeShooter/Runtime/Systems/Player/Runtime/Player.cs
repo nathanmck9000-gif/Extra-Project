@@ -87,7 +87,7 @@ namespace ArcadeShooter.Player
 
             _boxCollider.enabled = true;
 
-            transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            Respawn();
 
             ResetStats();
             OnPlayerReset?.Invoke();
@@ -202,9 +202,6 @@ namespace ArcadeShooter.Player
 
         private void FireProjectile()
         {
-            //var projectile = BasicProjectile.Pool.Get();
-            //projectile.transform.SetPositionAndRotation(transform.position + transform.forward, transform.rotation);
-
             _projectileLauncher.LaunchProjectile(transform.position + transform.forward, transform.rotation);
 
             _soundEffectPlayer.PlaySoundFXClip(_playerStats.ShootSoundFX, transform.position, _playerStats.ShootSoundVolume);
@@ -273,6 +270,22 @@ namespace ArcadeShooter.Player
         public Vector3 GetPosition()
         {
             return transform.position;
+        }
+
+
+        public void Respawn()
+        {
+            transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("PlayerHurt"))
+            {
+                TakeDamage(_playerStats.RespawnDamage);
+                Respawn();
+            }
         }
 
 

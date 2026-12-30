@@ -7,6 +7,7 @@ TagManager:
   - InitialEventSystem
   - InitialDirectionalLight
   - ProjectileDespawn
+  - PlayerHurt
   layers:
   - Default
   - TransparentFX
@@ -15,7 +16,7 @@ TagManager:
   - Water
   - UI
   - ProjectileDespawn
-  - 
+  - PlayerHurt
   - 
   - 
   - 

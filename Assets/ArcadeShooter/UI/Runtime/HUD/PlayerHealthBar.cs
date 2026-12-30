@@ -20,6 +20,8 @@ namespace ArcadeShooter.UI.HUD
         public void Initialize()
         {
             _playerHealth.OnPlayerHealthChanged += UpdatePlayerHealthBar;
+            _slider.wholeNumbers = true;
+            _slider.minValue = 0;
 
             UpdatePlayerHealthBar(_playerHealth.CurrentHealth, _playerHealth.MaxHealth);
         }

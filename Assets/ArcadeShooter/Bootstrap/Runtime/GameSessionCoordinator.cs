@@ -21,19 +21,32 @@ namespace ArcadeShooter.Bootstrap
         private MenuManager _menuManager;
         private bool _initialized;
 
+
         public void Initialize(Player.Player player, EnemySpawner enemySpawner, LevelManager levelManager, MenuManager menuManager)
         {
             if (_initialized)
                 return;
 
-            _player = player ?? throw new ArgumentNullException(nameof(player));
-            _enemySpawner = enemySpawner ?? throw new ArgumentNullException(nameof(enemySpawner));
-            _levelManager = levelManager ?? throw new ArgumentNullException(nameof(levelManager));
-            _menuManager = menuManager ?? throw new ArgumentNullException(nameof(menuManager));
+            if (player == null)
+                throw new ArgumentNullException(nameof(player));
+            _player = player;
+
+            if (enemySpawner == null)
+                throw new ArgumentNullException(nameof(player));
+            _enemySpawner = enemySpawner;
+
+            if (levelManager == null)
+                throw new ArgumentNullException(nameof(player));
+            _levelManager = levelManager;
+
+            if (menuManager == null)
+                throw new ArgumentNullException(nameof(player));
+            _menuManager = menuManager;
 
             _levelManager.OnGameOver += HandleGameOver;
             _initialized = true;
         }
+
 
         public async Task StartGameAsync()
         {
@@ -63,6 +76,7 @@ namespace ArcadeShooter.Bootstrap
             _levelManager.BeginGame();
         }
 
+
         public void RestartGame()
         {
             EnsureInitialized();
@@ -70,10 +84,12 @@ namespace ArcadeShooter.Bootstrap
             _levelManager.BeginGame();
         }
 
+
         private void HandleGameOver()
         {
             _menuManager.SetActiveMenu(_menuManager.GameOverMenu);
         }
+
 
         private void EnsureInitialized()
         {
@@ -81,11 +97,13 @@ namespace ArcadeShooter.Bootstrap
                 throw new InvalidOperationException("GameSessionCoordinator has not been initialized by GameInitiator.");
         }
 
+
         private static void MoveToScene(GameObject target, Scene scene)
         {
             if (target.scene != scene)
                 SceneManager.MoveGameObjectToScene(target, scene);
         }
+
 
         private void OnDestroy()
         {
