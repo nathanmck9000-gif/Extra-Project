@@ -1,0 +1,25 @@
+{
+    "name": "ArcadeShooter.Bootstrap",
+    "rootNamespace": "",
+    "references": [
+        "GUID:db2e6513ec0ee554a999e2223778d460",
+        "GUID:a319002fc4d16d1459558d373154ad54",
+        "GUID:b3c56d17b388c47419b8523715dba8cb",
+        "GUID:605729f6cf68a4f4e8edd6602b5f110d",
+        "GUID:26646fddfb9fa9343b09a4cf2d9ecfab",
+        "GUID:2fe7f57f32e39ca4db0eec8a5a954505",
+        "GUID:84ed9a7689b46a14a93a49f2bd9e6f0f",
+        "GUID:66a01768eda66514daa6a1066b7575c4",
+        "GUID:f820d9b56e78ff64db4b92db3b30eb1b",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

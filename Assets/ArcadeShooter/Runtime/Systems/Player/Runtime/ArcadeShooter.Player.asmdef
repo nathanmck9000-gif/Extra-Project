@@ -1,0 +1,17 @@
+{
+    "name": "ArcadeShooter.Player",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a319002fc4d16d1459558d373154ad54",
+        "GUID:b3c56d17b388c47419b8523715dba8cb"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
