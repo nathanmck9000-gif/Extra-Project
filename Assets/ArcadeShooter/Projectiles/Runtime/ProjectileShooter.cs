@@ -6,18 +6,15 @@ namespace ArcadeShooter.Projectiles
 {
     public sealed class ProjectileShooter : IProjectileShooter
     {
-        public void ShootProjectile(IProjectile projectile, Vector3 position, Quaternion rotation)
+        public void ShootProjectile(IProjectilePool projectilePool, Vector3 position, Quaternion rotation)
         {
-            if (projectile == null)
-                throw new InvalidOperationException(nameof(projectile));
-
-            if (projectile.Pool == null)
-                throw new InvalidOperationException("Projectile pool has not been initialized.");
+            if (projectilePool == null)
+                throw new ArgumentNullException(nameof(projectilePool));
 
 
-            IProjectile spawnedProjectile = projectile.Pool.Get();
+            IProjectile projectile = projectilePool.Get();
 
-            ((MonoBehaviour)spawnedProjectile).transform.SetPositionAndRotation(position, rotation);
+            projectile.Launch(position, rotation);
         }
     }
 }

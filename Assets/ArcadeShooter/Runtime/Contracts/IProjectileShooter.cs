@@ -4,6 +4,6 @@ namespace ArcadeShooter.Contracts.Combat
 {
     public interface IProjectileShooter
     {
-        void ShootProjectile(IProjectile projectile, Vector3 spawnPosition, Quaternion spawnRotation);
+        void ShootProjectile(IProjectilePool projectilePool, Vector3 spawnPosition, Quaternion spawnRotation);
     }
 }

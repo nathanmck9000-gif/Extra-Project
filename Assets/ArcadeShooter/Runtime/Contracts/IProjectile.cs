@@ -1,13 +1,12 @@
+using UnityEngine;
 
 
-using UnityEngine.Pool;
-
-namespace ArcadeShooter
+namespace ArcadeShooter.Contracts.Combat
 {
     public interface IProjectile
     {
-        IObjectPool<IProjectile> Pool { get; }
+        void Launch(Vector3 position, Quaternion rotation);
 
-        void Initialize(IProjectile prefab);
+        void Release();
     }
 }

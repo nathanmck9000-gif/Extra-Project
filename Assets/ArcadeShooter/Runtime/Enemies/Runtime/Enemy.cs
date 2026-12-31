@@ -52,9 +52,10 @@ namespace ArcadeShooter.Enemies
         }
 
 
-        public void OnProjectileHit(int damage)
+        public void OnProjectileHit(int damage, Vector3 knockbackDirection, float knockbackForce)
         {
             TakeDamage(damage);
+            TakeKnockback(knockbackDirection, knockbackForce);
         }
 
 
@@ -67,16 +68,12 @@ namespace ArcadeShooter.Enemies
                 DestroyEnemy();
                 return;
             }
-
-            TakeKnockback();
         }
 
 
-        private void TakeKnockback()
+        private void TakeKnockback(Vector3 knockbackDirection, float knockbackForce)
         {
-            Vector3 knockbackDirection = -DirectionToPlayer();
-            float knockbackDistance = 1f;
-            transform.Translate(knockbackDirection * knockbackDistance, Space.World);
+            transform.Translate(knockbackDirection * knockbackForce, Space.World);
         }
 
 

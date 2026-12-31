@@ -38,10 +38,10 @@ namespace ArcadeShooter.Player
         private IProjectileShooter _projectileShooter;
 
 
-        private IProjectile _basicProjectile;
-        private IProjectile _homingProjectile;
+        private IProjectilePool _basicProjectilePool;
+        private IProjectilePool _homingProjectilePool;
 
-        private IProjectile _currentProjectile;
+        private IProjectilePool _currentProjectilePool;
 
 
         public event Action<int, int> OnPlayerHealthChanged;
@@ -69,29 +69,35 @@ namespace ArcadeShooter.Player
 
 
 
-        public void Initialize(IProjectile basicProjectile, IProjectile homingProjectile)
+        public void Initialize(IProjectilePool basicProjectilePool, IProjectilePool homingProjectilePool)
         {
             if (_initialized)
                 return;
 
-            _initialized = true;
+            _basicProjectilePool = basicProjectilePool
+                ?? throw new ArgumentNullException(nameof(basicProjectilePool));
+
+            _homingProjectilePool = homingProjectilePool
+                ?? throw new ArgumentNullException(nameof(homingProjectilePool));
+
+
             SubscribeToInputEvents();
-            InitializeProjectiles();
+            InitializeProjectilePools();
             ResetPlayer();
+            SetCurrentProjectilePool(_basicProjectilePool);
+            _initialized = true;
 
-            SetCurrentProjectile(_basicProjectile);
-
-            void InitializeProjectiles()
+            void InitializeProjectilePools()
             {
-                _basicProjectile = basicProjectile;
-                _homingProjectile = homingProjectile;
+                _basicProjectilePool = basicProjectilePool;
+                _homingProjectilePool = homingProjectilePool;
             }
         }
 
 
-        private void SetCurrentProjectile(IProjectile projectile)
+        private void SetCurrentProjectilePool(IProjectilePool projectilePool)
         {
-            _currentProjectile = projectile;
+            _currentProjectilePool = projectilePool;
         }
 
 
@@ -235,11 +241,10 @@ namespace ArcadeShooter.Player
 
         private void FireProjectile()
         {
-            IProjectile projectileType = _currentProjectile;
             Vector3 spawnPosition = transform.position + transform.forward;
             Quaternion spawnRotation = transform.rotation;
 
-            _projectileShooter.ShootProjectile(projectileType, spawnPosition, spawnRotation);
+            _projectileShooter.ShootProjectile(_currentProjectilePool, spawnPosition, spawnRotation);
 
             _soundEffectPlayer.PlaySoundFXClip(_playerStats.ShootSoundFX, transform.position, _playerStats.ShootSoundVolume);
         }
@@ -336,7 +341,7 @@ namespace ArcadeShooter.Player
         private void OnTestAction2Pressed()
         {
             // Implement functionality for Test Action 2
-            SetCurrentProjectile(_homingProjectile);
+            SetCurrentProjectilePool(_homingProjectilePool);
             Debug.Log("Switched to Homing Projectiles!");
         }
 
@@ -344,7 +349,7 @@ namespace ArcadeShooter.Player
         private void OnTestAction3Pressed()
         {
             // Implement functionality for Test Action 3
-            SetCurrentProjectile(_basicProjectile);
+            SetCurrentProjectilePool(_basicProjectilePool);
             Debug.Log("Switched to Basic Projectiles!");
         }
 

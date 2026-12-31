@@ -1,4 +1,5 @@
 using ArcadeShooter.Contracts.Combat;
+using ArcadeShooter.Contracts.Enemies;
 using ArcadeShooter.Infrastructure.DependencyInjection;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace ArcadeShooter.Enemies
         private IObjectPool<EnemySpawnIndicator> _indicatorPool;
 
         [Inject]
-        private List<Enemy> _activeEnemies;
+        private List<IEnemy> _activeEnemies;
 
         private List<EnemySpawnIndicator> _activeIndicators = new();
 
@@ -109,7 +110,7 @@ namespace ArcadeShooter.Enemies
 
             foreach (var enemy in enemies)
             {
-                _enemyPool.Release(enemy);
+                _enemyPool.Release((Enemy)enemy);
             }
         }
 

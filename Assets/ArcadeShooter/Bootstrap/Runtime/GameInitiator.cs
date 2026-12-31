@@ -4,6 +4,7 @@ using ArcadeShooter.Contracts.Combat;
 using ArcadeShooter.Contracts.GameFlow;
 using ArcadeShooter.Contracts.Input;
 using ArcadeShooter.Contracts.Player;
+using ArcadeShooter.Contracts.Enemies;
 using ArcadeShooter.Enemies;
 using ArcadeShooter.GameFlow;
 using ArcadeShooter.Infrastructure.DependencyInjection;
@@ -52,11 +53,11 @@ namespace ArcadeShooter.Bootstrap
         [SerializeField] private LoadingScreen _loadingScreenPrefab;
         private LoadingScreen _loadingScreen;
 
-        [SerializeField] private Projectile _basicProjectilePrefab;
-        private Projectile _basicProjectile;
+        [SerializeField] private BasicProjectile _basicProjectilePrefab;
+        private IProjectilePool _basicProjectilePool;
 
-        [SerializeField] private Projectile _homingProjectilePrefab;
-        private Projectile _homingProjectile;
+        [SerializeField] private HomingProjectile _homingProjectilePrefab;
+        private IProjectilePool _homingProjectilePool;
 
         [SerializeField] private EnemySpawner _enemySpawnerPrefab;
         private EnemySpawner _enemySpawner;
@@ -75,7 +76,7 @@ namespace ArcadeShooter.Bootstrap
         [SerializeField] private Camera _mainCameraPrefab;
         private Camera _mainCamera;
 
-        private List<Enemy> _activeEnemies = new();
+        private List<IEnemy> _activeEnemies = new();
 
         private Scene _uIScene;
 
@@ -145,7 +146,13 @@ namespace ArcadeShooter.Bootstrap
         }
 
         [Provide]
-        public List<Enemy> ProvideActiveEnemiesListPool()
+        public List<IEnemy> ProvideActiveEnemiesListPool()
+        {
+            return _activeEnemies;
+        }
+
+        [Provide]
+        public IReadOnlyList<IEnemy> ProvideActiveEnemiesList()
         {
             return _activeEnemies;
         }
@@ -185,7 +192,7 @@ namespace ArcadeShooter.Bootstrap
         [Tooltip("Throw an exception if trying to return an existing object that is already in the pool")]
         [SerializeField] private bool _collectionCheck = true;
 
-        [Tooltip("The default number of objects to create in the pool")]
+        [Tooltip("Initial capacity of the pool's internal collection")]
         [SerializeField] private int _defaultPoolSize = 20;
 
         [Tooltip("The hardcap for the maximum number of objects that can be in the pool")]
@@ -368,11 +375,8 @@ namespace ArcadeShooter.Bootstrap
             _player = Instantiate(_playerPrefab);
             _player.gameObject.SetActive(false);
 
-            _basicProjectile = Instantiate(_basicProjectilePrefab);
-            _basicProjectile.gameObject.SetActive(false);
-
-            _homingProjectile = Instantiate(_homingProjectilePrefab);
-            _homingProjectile.gameObject.SetActive(false);
+            _basicProjectilePool = ProjectilePoolFactory.CreatePool(_basicProjectilePrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+            _homingProjectilePool = ProjectilePoolFactory.CreatePool(_homingProjectilePrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
 
             _enemySpawner = Instantiate(_enemySpawnerPrefab);
             _enemySpawner.gameObject.SetActive(false);
@@ -396,9 +400,6 @@ namespace ArcadeShooter.Bootstrap
             Require(_soundFXManager, nameof(_soundFXManager));
             Require(_musicManager, nameof(_musicManager));
             Require(_gameSessionCoordinator, nameof(_gameSessionCoordinator));
-
-            Require(_basicProjectile, nameof(_basicProjectile));
-            Require(_homingProjectile, nameof(_homingProjectile));
         }
 
 
@@ -463,14 +464,11 @@ namespace ArcadeShooter.Bootstrap
         /// </summary>
         private void InitializeCreatedObjects()
         {
-            _basicProjectile.Initialize(_basicProjectilePrefab);
-            _homingProjectile.Initialize(_homingProjectilePrefab);
-
             _soundFXManager.Initialize();
             _musicManager.Initialize();
             _levelManager.Initialize();
 
-            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager, _basicProjectile, _homingProjectile);
+            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager, _basicProjectilePool, _homingProjectilePool);
 
             _uIManager.Initialize();
         }

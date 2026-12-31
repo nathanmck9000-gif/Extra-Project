@@ -1,11 +1,13 @@
-using System;
-using System.Threading.Tasks;
+using ArcadeShooter.Contracts.Combat;
 using ArcadeShooter.Contracts.GameFlow;
 using ArcadeShooter.Enemies;
 using ArcadeShooter.GameFlow;
 using ArcadeShooter.Player;
+using ArcadeShooter.Projectiles;
 using ArcadeShooter.UI.Menus;
 using Cysharp.Threading.Tasks;
+using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,8 +17,8 @@ namespace ArcadeShooter.Bootstrap
     {
         private const string GameSceneName = "GameScene";
 
-        private IProjectile _basicProjectile;
-        private IProjectile _homingProjectile;
+        private IProjectilePool _basicProjectilePool;
+        private IProjectilePool _homingProjectilePool;
 
         private Player.Player _player;
         private EnemySpawner _enemySpawner;
@@ -26,7 +28,7 @@ namespace ArcadeShooter.Bootstrap
 
 
         public void Initialize(Player.Player player, EnemySpawner enemySpawner, LevelManager levelManager,
-            MenuManager menuManager, IProjectile basicProjectile, IProjectile homingProjectile)
+            MenuManager menuManager, IProjectilePool basicProjectilePool, IProjectilePool homingProjectilePool)
         {
             if (_initialized)
                 return;
@@ -48,13 +50,15 @@ namespace ArcadeShooter.Bootstrap
                 throw new ArgumentNullException(nameof(player));
             _menuManager = menuManager;
 
-            if (basicProjectile == null)
-                throw new ArgumentNullException(nameof(player));
-            _basicProjectile = basicProjectile;
+            if (basicProjectilePool == null)
+                throw new ArgumentNullException(nameof(basicProjectilePool));
 
-            if (homingProjectile == null)
-                throw new ArgumentNullException(nameof(player));
-            _homingProjectile = homingProjectile;
+            _basicProjectilePool = basicProjectilePool;
+
+            if (homingProjectilePool == null)
+                throw new ArgumentNullException(nameof(homingProjectilePool));
+
+            _homingProjectilePool = homingProjectilePool;
 
 
             _levelManager.OnGameOver += HandleGameOver;
@@ -85,7 +89,7 @@ namespace ArcadeShooter.Bootstrap
             _enemySpawner.gameObject.SetActive(true);
             _levelManager.gameObject.SetActive(true);
 
-            _player.Initialize(_basicProjectile, _homingProjectile);
+            _player.Initialize(_basicProjectilePool, _homingProjectilePool);
             _menuManager.CloseAllMenus();
             _levelManager.BeginGame();
         }

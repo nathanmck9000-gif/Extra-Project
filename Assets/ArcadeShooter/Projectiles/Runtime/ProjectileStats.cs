@@ -10,5 +10,7 @@ namespace ArcadeShooter.Projectiles
         public float LifetimeSeconds;
 
         public int Damage;
+
+        public float KnockBackForce;
     }
 }

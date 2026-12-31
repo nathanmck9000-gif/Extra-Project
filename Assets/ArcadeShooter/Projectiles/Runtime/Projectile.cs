@@ -1,4 +1,5 @@
 using ArcadeShooter.Contracts.Combat;
+using System;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -9,16 +10,18 @@ namespace ArcadeShooter.Projectiles
     {
         [SerializeField] private ProjectileStats _stats;
 
-        protected bool _isReleased;
+        // This is a C# delegate that holds a reference to a method
+        // projectiles will call "_returnToPool(this)"
+        private Action<Projectile> _returnToPool;
+
+        protected bool _isReleased = true;
 
         protected float _selfDestructTime;
 
         protected float MoveSpeed => _stats.MoveSpeed;
+
         public int Damage => _stats.Damage;
-
-
-        public abstract IObjectPool<IProjectile> Pool { get; protected set; }
-        public abstract void Initialize(IProjectile prefab);
+        public float KnockbackForce => _stats.KnockBackForce;
 
 
         private void Update()
@@ -34,6 +37,45 @@ namespace ArcadeShooter.Projectiles
         }
 
 
+        // The pool assigns this callback when creating a projectile.
+        internal void SetReturnToPool(Action<Projectile> returnToPool)
+        {
+            _returnToPool = returnToPool
+                ?? throw new ArgumentNullException(nameof(returnToPool));
+        }
+
+
+        // Called whenever this projectile is retrieved from its pool.
+        internal void OnPoolGet()
+        {
+            _isReleased = false;
+
+            ResetSelfDestructTime();
+
+            OnResetForReuse();
+        }
+
+
+        // Allows derived projectiles to reset their own state.
+        // This is an optional method for derived projectiles.
+        // For example, your homing projectile might need to reset its current target whenever it is reused.
+        protected virtual void OnResetForReuse()
+        {
+
+        }
+
+
+        public void Launch(Vector3 position, Quaternion rotation)
+        {
+            if (_isReleased)
+                throw new InvalidOperationException("Cannot launch a projectile that has not been retrieved from its pool.");
+
+            transform.SetPositionAndRotation(position, rotation);
+
+            gameObject.SetActive(true);
+        }
+
+
         private void HandleLifetime()
         {
             if (Time.time >= _selfDestructTime)
@@ -41,39 +83,41 @@ namespace ArcadeShooter.Projectiles
         }
 
 
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.TryGetComponent<IProjectileTarget>(out var target))
-            {
-                target.OnProjectileHit(Damage);
-                Release();
-                return;
-            }
-
-            if (other.CompareTag("ProjectileDespawn"))
-                Release();
-        }
-
-
-        protected void Release()
+        public void Release()
         {
             if (_isReleased)
                 return;
 
-            if (Pool == null)
+            if (_returnToPool == null)
             {
-                Debug.LogError($"{GetType().Name}: Cannot release projectile because its pool is null.", this);
+                Debug.LogError($"{GetType().Name}: Cannot release projectile because it has no pool.", this);
                 return;
             }
 
             _isReleased = true;
-            Pool.Release(this);
+            _returnToPool(this);
         }
 
 
         public void ResetSelfDestructTime()
         {
             _selfDestructTime = Time.time + _stats.LifetimeSeconds;
+        }
+
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.TryGetComponent<IProjectileTarget>(out var target))
+            {
+                Vector3 knockbackDirection = target.GetPosition() - transform.position;
+
+                target.OnProjectileHit(Damage, knockbackDirection, KnockbackForce);
+                Release();
+                return;
+            }
+
+            if (other.CompareTag("ProjectileDespawn"))
+                Release();
         }
     }
 }
