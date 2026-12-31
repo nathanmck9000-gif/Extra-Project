@@ -35,7 +35,13 @@ namespace ArcadeShooter.Player
         private ISoundEffectPlayer _soundEffectPlayer;
 
         [Inject]
-        private IProjectileLauncher _projectileLauncher;
+        private IProjectileShooter _projectileShooter;
+
+
+        private IProjectile _basicProjectile;
+        private IProjectile _homingProjectile;
+
+        private IProjectile _currentProjectile;
 
 
         public event Action<int, int> OnPlayerHealthChanged;
@@ -63,14 +69,29 @@ namespace ArcadeShooter.Player
 
 
 
-        public void Initialize()
+        public void Initialize(IProjectile basicProjectile, IProjectile homingProjectile)
         {
             if (_initialized)
                 return;
 
             _initialized = true;
             SubscribeToInputEvents();
+            InitializeProjectiles();
             ResetPlayer();
+
+            SetCurrentProjectile(_basicProjectile);
+
+            void InitializeProjectiles()
+            {
+                _basicProjectile = basicProjectile;
+                _homingProjectile = homingProjectile;
+            }
+        }
+
+
+        private void SetCurrentProjectile(IProjectile projectile)
+        {
+            _currentProjectile = projectile;
         }
 
 
@@ -127,13 +148,25 @@ namespace ArcadeShooter.Player
                 throw new InvalidOperationException("Player input has not been injected.");
 
             _playerInput.OnShootPressed += OnShootPressed;
+
+            _playerInput.OnTestAction1Pressed += OnTestAction1Pressed;
+            _playerInput.OnTestAction2Pressed += OnTestAction2Pressed;
+            _playerInput.OnTestAction3Pressed += OnTestAction3Pressed;
+            _playerInput.OnTestAction4Pressed += OnTestAction4Pressed;
         }
 
 
         private void UnsubscribeFromInputEvents()
         {
-            if (_playerInput != null)
-                _playerInput.OnShootPressed -= OnShootPressed;
+            if (_playerInput == null)
+                return;
+
+            _playerInput.OnShootPressed -= OnShootPressed;
+
+            _playerInput.OnTestAction1Pressed -= OnTestAction1Pressed;
+            _playerInput.OnTestAction2Pressed -= OnTestAction2Pressed;
+            _playerInput.OnTestAction3Pressed -= OnTestAction3Pressed;
+            _playerInput.OnTestAction4Pressed -= OnTestAction4Pressed;
         }
 
 
@@ -202,7 +235,11 @@ namespace ArcadeShooter.Player
 
         private void FireProjectile()
         {
-            _projectileLauncher.LaunchProjectile(transform.position + transform.forward, transform.rotation);
+            IProjectile projectileType = _currentProjectile;
+            Vector3 spawnPosition = transform.position + transform.forward;
+            Quaternion spawnRotation = transform.rotation;
+
+            _projectileShooter.ShootProjectile(projectileType, spawnPosition, spawnRotation);
 
             _soundEffectPlayer.PlaySoundFXClip(_playerStats.ShootSoundFX, transform.position, _playerStats.ShootSoundVolume);
         }
@@ -299,12 +336,16 @@ namespace ArcadeShooter.Player
         private void OnTestAction2Pressed()
         {
             // Implement functionality for Test Action 2
+            SetCurrentProjectile(_homingProjectile);
+            Debug.Log("Switched to Homing Projectiles!");
         }
 
 
         private void OnTestAction3Pressed()
         {
             // Implement functionality for Test Action 3
+            SetCurrentProjectile(_basicProjectile);
+            Debug.Log("Switched to Basic Projectiles!");
         }
 
 

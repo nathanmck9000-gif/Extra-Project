@@ -1,16 +1,24 @@
 using ArcadeShooter.Contracts.Combat;
 using UnityEngine;
+using UnityEngine.Pool;
+
 
 namespace ArcadeShooter.Projectiles
 {
-    public abstract class Projectile : MonoBehaviour
+    public abstract class Projectile : MonoBehaviour, IProjectile
     {
         [SerializeField] private ProjectileStats _stats;
 
+        protected bool _isReleased;
+
         protected float _selfDestructTime;
 
-        private float MoveSpeed => _stats.MoveSpeed;
+        protected float MoveSpeed => _stats.MoveSpeed;
         public int Damage => _stats.Damage;
+
+
+        public abstract IObjectPool<IProjectile> Pool { get; protected set; }
+        public abstract void Initialize(IProjectile prefab);
 
 
         private void Update()
@@ -20,7 +28,7 @@ namespace ArcadeShooter.Projectiles
         }
 
 
-        private void Move()
+        protected virtual void Move()
         {
             transform.Translate(Time.deltaTime * MoveSpeed * Vector3.forward);
         }
@@ -29,7 +37,7 @@ namespace ArcadeShooter.Projectiles
         private void HandleLifetime()
         {
             if (Time.time >= _selfDestructTime)
-                BasicProjectile.Pool.Release(this);
+                Release();
         }
 
 
@@ -38,12 +46,28 @@ namespace ArcadeShooter.Projectiles
             if (other.TryGetComponent<IProjectileTarget>(out var target))
             {
                 target.OnProjectileHit(Damage);
-                BasicProjectile.Pool.Release(this);
+                Release();
                 return;
             }
 
             if (other.CompareTag("ProjectileDespawn"))
-                BasicProjectile.Pool.Release(this);
+                Release();
+        }
+
+
+        protected void Release()
+        {
+            if (_isReleased)
+                return;
+
+            if (Pool == null)
+            {
+                Debug.LogError($"{GetType().Name}: Cannot release projectile because its pool is null.", this);
+                return;
+            }
+
+            _isReleased = true;
+            Pool.Release(this);
         }
 
 

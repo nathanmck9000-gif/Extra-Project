@@ -15,6 +15,9 @@ namespace ArcadeShooter.Bootstrap
     {
         private const string GameSceneName = "GameScene";
 
+        private IProjectile _basicProjectile;
+        private IProjectile _homingProjectile;
+
         private Player.Player _player;
         private EnemySpawner _enemySpawner;
         private LevelManager _levelManager;
@@ -22,10 +25,12 @@ namespace ArcadeShooter.Bootstrap
         private bool _initialized;
 
 
-        public void Initialize(Player.Player player, EnemySpawner enemySpawner, LevelManager levelManager, MenuManager menuManager)
+        public void Initialize(Player.Player player, EnemySpawner enemySpawner, LevelManager levelManager,
+            MenuManager menuManager, IProjectile basicProjectile, IProjectile homingProjectile)
         {
             if (_initialized)
                 return;
+
 
             if (player == null)
                 throw new ArgumentNullException(nameof(player));
@@ -42,6 +47,15 @@ namespace ArcadeShooter.Bootstrap
             if (menuManager == null)
                 throw new ArgumentNullException(nameof(player));
             _menuManager = menuManager;
+
+            if (basicProjectile == null)
+                throw new ArgumentNullException(nameof(player));
+            _basicProjectile = basicProjectile;
+
+            if (homingProjectile == null)
+                throw new ArgumentNullException(nameof(player));
+            _homingProjectile = homingProjectile;
+
 
             _levelManager.OnGameOver += HandleGameOver;
             _initialized = true;
@@ -71,7 +85,7 @@ namespace ArcadeShooter.Bootstrap
             _enemySpawner.gameObject.SetActive(true);
             _levelManager.gameObject.SetActive(true);
 
-            _player.Initialize();
+            _player.Initialize(_basicProjectile, _homingProjectile);
             _menuManager.CloseAllMenus();
             _levelManager.BeginGame();
         }

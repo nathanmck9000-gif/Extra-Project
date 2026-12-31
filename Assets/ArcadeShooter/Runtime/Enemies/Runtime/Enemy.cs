@@ -1,11 +1,12 @@
 using ArcadeShooter.Contracts.Combat;
 using ArcadeShooter.Contracts.Player;
+using ArcadeShooter.Contracts.Enemies;
 using ArcadeShooter.Infrastructure.DependencyInjection;
 using UnityEngine;
 
 namespace ArcadeShooter.Enemies
 {
-    public class Enemy : MonoBehaviour, IDamageable, IProjectileTarget
+    public class Enemy : MonoBehaviour, IEnemy, IDamageable, IProjectileTarget
     {
         [Inject]
         private IPlayerCharacter _player;
@@ -76,6 +77,12 @@ namespace ArcadeShooter.Enemies
             Vector3 knockbackDirection = -DirectionToPlayer();
             float knockbackDistance = 1f;
             transform.Translate(knockbackDirection * knockbackDistance, Space.World);
+        }
+
+
+        public Vector3 GetPosition()
+        {
+            return transform.position;
         }
 
 

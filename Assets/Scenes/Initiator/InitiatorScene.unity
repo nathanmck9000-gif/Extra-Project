@@ -154,6 +154,7 @@ MonoBehaviour:
   _enemySpawnIndicatorPrefab: {fileID: 6766011107010601557, guid: fc94b10f32ba29447ada230c390ac704, type: 3}
   _loadingScreenPrefab: {fileID: 2411418968017537735, guid: 3a908942bccefb74e9f84dd4967a6313, type: 3}
   _basicProjectilePrefab: {fileID: 5465591850971790730, guid: 16cbfb939b3a74d49b718fc3d1c62032, type: 3}
+  _homingProjectilePrefab: {fileID: 5854247735284180523, guid: aac69dbe9512a3345aa515834fa9da55, type: 3}
   _enemySpawnerPrefab: {fileID: 9133166077754263893, guid: 5fc202798be2a86469a1ec7037d4f164, type: 3}
   _levelManagerPrefab: {fileID: 441218044065495441, guid: 9417e053029b35f4682272f2fea0a6f2, type: 3}
   _soundFXManagerPrefab: {fileID: 2578006619268917218, guid: 9a39c08b81b804e43b1957bbd7ba994c, type: 3}

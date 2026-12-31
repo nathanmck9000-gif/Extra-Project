@@ -36,15 +36,15 @@ namespace ArcadeShooter.Bootstrap
         }
 
         private GameSessionCoordinator _gameSessionCoordinator;
-        private ProjectileLauncher _projectileLauncher;
+        private ProjectileShooter _projectileLauncher;
 
         [SerializeField] private bool _logStartupPhases = true;
         public StartupPhase CurrentStartupPhase { get; private set; }
         public string StartupFailure { get; private set; }
         private UniTask _startupTask;
 
-        [SerializeField] private global::ArcadeShooter.Player.Player _playerPrefab;
-        private global::ArcadeShooter.Player.Player _player;
+        [SerializeField] private Player.Player _playerPrefab;
+        private Player.Player _player;
 
         [SerializeField] private Enemy _enemyPrefab;
         [SerializeField] private EnemySpawnIndicator _enemySpawnIndicatorPrefab;
@@ -53,6 +53,10 @@ namespace ArcadeShooter.Bootstrap
         private LoadingScreen _loadingScreen;
 
         [SerializeField] private Projectile _basicProjectilePrefab;
+        private Projectile _basicProjectile;
+
+        [SerializeField] private Projectile _homingProjectilePrefab;
+        private Projectile _homingProjectile;
 
         [SerializeField] private EnemySpawner _enemySpawnerPrefab;
         private EnemySpawner _enemySpawner;
@@ -111,7 +115,7 @@ namespace ArcadeShooter.Bootstrap
         }
 
         [Provide]
-        public IProjectileLauncher ProvideProjectileLauncher()
+        public IProjectileShooter ProvideProjectileLauncher()
         {
             return _projectileLauncher;
         }
@@ -319,6 +323,9 @@ namespace ArcadeShooter.Bootstrap
             Require(_enemySpawnIndicatorPrefab, nameof(_enemySpawnIndicatorPrefab));
             Require(_levelManagerPrefab, nameof(_levelManagerPrefab));
 
+            Require(_basicProjectilePrefab, nameof(_basicProjectilePrefab));
+            Require(_homingProjectilePrefab, nameof(_homingProjectilePrefab));
+
             Require(_loadingScreenPrefab, nameof(_loadingScreenPrefab));
             Require(_soundFXManagerPrefab, nameof(_soundFXManagerPrefab));
             Require(_musicManagerPrefab, nameof(_musicManagerPrefab));
@@ -350,8 +357,7 @@ namespace ArcadeShooter.Bootstrap
         private void InitializeServices()
         {
             InputManager.Initialize();
-            _projectileLauncher = new ProjectileLauncher();
-            BasicProjectile.Initialize(_basicProjectilePrefab);
+            _projectileLauncher = new ProjectileShooter();
         }
 
 
@@ -361,6 +367,12 @@ namespace ArcadeShooter.Bootstrap
 
             _player = Instantiate(_playerPrefab);
             _player.gameObject.SetActive(false);
+
+            _basicProjectile = Instantiate(_basicProjectilePrefab);
+            _basicProjectile.gameObject.SetActive(false);
+
+            _homingProjectile = Instantiate(_homingProjectilePrefab);
+            _homingProjectile.gameObject.SetActive(false);
 
             _enemySpawner = Instantiate(_enemySpawnerPrefab);
             _enemySpawner.gameObject.SetActive(false);
@@ -384,6 +396,9 @@ namespace ArcadeShooter.Bootstrap
             Require(_soundFXManager, nameof(_soundFXManager));
             Require(_musicManager, nameof(_musicManager));
             Require(_gameSessionCoordinator, nameof(_gameSessionCoordinator));
+
+            Require(_basicProjectile, nameof(_basicProjectile));
+            Require(_homingProjectile, nameof(_homingProjectile));
         }
 
 
@@ -448,11 +463,14 @@ namespace ArcadeShooter.Bootstrap
         /// </summary>
         private void InitializeCreatedObjects()
         {
+            _basicProjectile.Initialize(_basicProjectilePrefab);
+            _homingProjectile.Initialize(_homingProjectilePrefab);
+
             _soundFXManager.Initialize();
             _musicManager.Initialize();
             _levelManager.Initialize();
 
-            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager);
+            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager, _basicProjectile, _homingProjectile);
 
             _uIManager.Initialize();
         }

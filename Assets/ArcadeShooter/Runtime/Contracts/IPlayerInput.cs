@@ -17,5 +17,10 @@ namespace ArcadeShooter.Contracts.Input
         bool TryGetMousePosition(out Vector2 position);
 
         event Action OnShootPressed;
+
+        event Action OnTestAction1Pressed;
+        event Action OnTestAction2Pressed;
+        event Action OnTestAction3Pressed;
+        event Action OnTestAction4Pressed;
     }
 }
