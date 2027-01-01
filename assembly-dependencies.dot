@@ -1,0 +1,59 @@
+digraph AssemblyDependencies {
+    graph [rankdir=TB, bgcolor="white",
+           nodesep=0.55, ranksep=0.85,
+           splines=polyline, overlap=false];
+    node [shape=box, style="rounded,filled",
+          fontname="Segoe UI", fontsize=11,
+          color="#64748B", margin="0.18,0.12"];
+    edge [color="#64748B", arrowsize=0.8];
+
+    node_0 [label="Unity.InputSystem.RebindingUI", fillcolor="#DDEBF7"];
+    node_1 [label="UniTask.Editor", fillcolor="#FCE4B2"];
+    node_2 [label="UniTask", fillcolor="#DDEBF7"];
+    node_3 [label="UniTask.Linq", fillcolor="#DDEBF7"];
+    node_4 [label="UniTask.Addressables", fillcolor="#DDEBF7"];
+    node_5 [label="UniTask.DOTween", fillcolor="#DDEBF7"];
+    node_6 [label="UniTask.TextMeshPro", fillcolor="#DDEBF7"];
+    node_7 [label="ArcadeShooter.UI", fillcolor="#DDEBF7"];
+    node_8 [label="ArcadeShooter.Contracts", fillcolor="#D9EAD3"];
+    node_9 [label="ArcadeShooter.Player", fillcolor="#DDEBF7"];
+    node_10 [label="ArcadeShooter.DependencyInjection.Editor", fillcolor="#FCE4B2"];
+    node_11 [label="ArcadeShooter.DependencyInjection", fillcolor="#DDEBF7"];
+    node_12 [label="ArcadeShooter.Enemies", fillcolor="#DDEBF7"];
+    node_13 [label="ArcadeShooter.Projectiles", fillcolor="#DDEBF7"];
+    node_14 [label="ArcadeShooter.Input", fillcolor="#DDEBF7"];
+    node_15 [label="ArcadeShooter.GameFlow", fillcolor="#DDEBF7"];
+    node_16 [label="ArcadeShooter.Bootstrap", fillcolor="#DDEBF7"];
+    node_17 [label="ArcadeShooter.Audio", fillcolor="#DDEBF7"];
+
+    node_17 -> node_16;
+    node_8 -> node_17;
+    node_8 -> node_16;
+    node_8 -> node_12;
+    node_8 -> node_15;
+    node_8 -> node_14;
+    node_8 -> node_9;
+    node_8 -> node_13;
+    node_8 -> node_7;
+    node_11 -> node_16;
+    node_11 -> node_10;
+    node_11 -> node_12;
+    node_11 -> node_15;
+    node_11 -> node_9;
+    node_11 -> node_13;
+    node_11 -> node_7;
+    node_12 -> node_16;
+    node_15 -> node_16;
+    node_14 -> node_16;
+    node_14 -> node_7;
+    node_9 -> node_16;
+    node_13 -> node_16;
+    node_7 -> node_16;
+    node_2 -> node_16;
+    node_2 -> node_4;
+    node_2 -> node_5;
+    node_2 -> node_1;
+    node_2 -> node_3;
+    node_2 -> node_6;
+    node_0 -> node_7;
+}

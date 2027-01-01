@@ -1,0 +1,63 @@
+digraph AssemblyDependencies {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        nodesep=0.8,
+        ranksep=1.2,
+        splines=ortho,
+        overlap=false,
+        concentrate=true,
+        newrank=true,
+        outputorder=edgesfirst
+    ];
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Segoe UI",
+        fontsize=11,
+        color="#64748B",
+        margin="0.2,0.15"
+    ];
+    edge [
+        color="#94A3B8",
+        arrowsize=0.65,
+        penwidth=1.1,
+        arrowhead=vee
+    ];
+
+    node_0 [label="Unity.InputSystem.RebindingUI", fillcolor="#DDEBF7"];
+    node_1 [label="ArcadeShooter.UI", fillcolor="#DDEBF7"];
+    node_2 [label="ArcadeShooter.Contracts", fillcolor="#D9EAD3"];
+    node_3 [label="ArcadeShooter.Player", fillcolor="#DDEBF7"];
+    node_4 [label="ArcadeShooter.DependencyInjection", fillcolor="#DDEBF7"];
+    node_5 [label="ArcadeShooter.Enemies", fillcolor="#DDEBF7"];
+    node_6 [label="ArcadeShooter.Projectiles", fillcolor="#DDEBF7"];
+    node_7 [label="ArcadeShooter.Input", fillcolor="#DDEBF7"];
+    node_8 [label="ArcadeShooter.GameFlow", fillcolor="#DDEBF7"];
+    node_9 [label="ArcadeShooter.Bootstrap", fillcolor="#DDEBF7"];
+    node_10 [label="ArcadeShooter.Audio", fillcolor="#DDEBF7"];
+
+    node_10 -> node_9;
+    node_2 -> node_10;
+    node_2 -> node_9;
+    node_2 -> node_5;
+    node_2 -> node_8;
+    node_2 -> node_7;
+    node_2 -> node_3;
+    node_2 -> node_6;
+    node_2 -> node_1;
+    node_4 -> node_9;
+    node_4 -> node_5;
+    node_4 -> node_8;
+    node_4 -> node_3;
+    node_4 -> node_6;
+    node_4 -> node_1;
+    node_5 -> node_9;
+    node_8 -> node_9;
+    node_7 -> node_9;
+    node_7 -> node_1;
+    node_3 -> node_9;
+    node_6 -> node_9;
+    node_1 -> node_9;
+    node_0 -> node_1;
+}
