@@ -9,7 +9,7 @@ namespace ArcadeShooter.GameFlow
     public class LevelManager : MonoBehaviour
     {
         [Inject]
-        private IEnemyWaveSpawner _enemyWaveSpawner;
+        private IEnemySpawner _enemyWaveSpawner;
 
         [Inject]
         private IPlayerCharacter _player;
@@ -21,6 +21,7 @@ namespace ArcadeShooter.GameFlow
         private bool _isGameOver;
 
         public int CurrentLevel => _currentLevel;
+
 
         public void Initialize()
         {
@@ -35,6 +36,7 @@ namespace ArcadeShooter.GameFlow
             _initialized = true;
         }
 
+
         public void BeginGame()
         {
             if (!_initialized)
@@ -47,15 +49,18 @@ namespace ArcadeShooter.GameFlow
             StartNextLevel();
         }
 
+
         private void StartNextLevel()
         {
-            _enemyWaveSpawner.SpawnWave(_currentLevel);
+            _enemyWaveSpawner.SpawnEnemies(amount: _currentLevel);
         }
+
 
         private void EndCurrentLevel()
         {
             _currentLevel++;
         }
+
 
         private void OnAllEnemiesDefeated()
         {
@@ -66,6 +71,7 @@ namespace ArcadeShooter.GameFlow
             StartNextLevel();
         }
 
+
         private void GameOver()
         {
             if (_isGameOver)
@@ -74,6 +80,7 @@ namespace ArcadeShooter.GameFlow
             _isGameOver = true;
             OnGameOver?.Invoke();
         }
+
 
         private void OnDestroy()
         {

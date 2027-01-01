@@ -8,7 +8,7 @@ using UnityEngine.Pool;
 
 namespace ArcadeShooter.Enemies
 {
-    public class EnemySpawner : MonoBehaviour, IEnemyWaveSpawner
+    public class EnemySpawner : MonoBehaviour, IEnemySpawner
     {
         private static WaitForSeconds _waitForSeconds2 = new(2f);
 
@@ -16,9 +16,8 @@ namespace ArcadeShooter.Enemies
 
         public event System.Action OnAllEnemiesDefeated;
 
-
-        [Inject]
-        private IObjectPool<Enemy> _enemyPool;
+        private IEnemyPool _basicEnemyPool;
+        private IEnemyPool _chunkyEnemyPool;
 
         [Inject]
         private IObjectPool<EnemySpawnIndicator> _indicatorPool;
@@ -29,7 +28,15 @@ namespace ArcadeShooter.Enemies
         private List<EnemySpawnIndicator> _activeIndicators = new();
 
 
-        public void SpawnWave(int amount)
+
+        public void Initialize(IEnemyPool basicEnemyPool, IEnemyPool chunkyEnemyPool)
+        {
+            _basicEnemyPool = basicEnemyPool;
+            _chunkyEnemyPool = chunkyEnemyPool;
+        }
+
+
+        public void SpawnEnemies(int amount)
         {
             SpawnEnemiesAtRandomStartPositions(amount);
         }
@@ -56,9 +63,9 @@ namespace ArcadeShooter.Enemies
             {
                 var indicator = _indicatorPool.Get();
 
-                _activeIndicators.Add(indicator);
-
                 indicator.transform.SetPositionAndRotation(position, Quaternion.identity);
+
+                _activeIndicators.Add(indicator);
             }
 
             yield return _waitForSeconds2;
@@ -66,9 +73,11 @@ namespace ArcadeShooter.Enemies
 
             foreach (Vector3 position in spawnPositions)
             {
-                var enemy = _enemyPool.Get();
+                var enemy = _basicEnemyPool.Get();
 
-                enemy.transform.SetPositionAndRotation(position, Quaternion.identity);
+                enemy.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
+
+                _activeEnemies.Add(enemy);
             }
 
             _spawnEnemiesCoroutine = null;
@@ -89,13 +98,13 @@ namespace ArcadeShooter.Enemies
         }
 
 
-        public void ReturnEnemyToPool(Enemy enemy)
+        public void ReturnEnemyToPool(IEnemy enemy)
         {
-            // Ignore enemies that have already been returned.
-            if (!_activeEnemies.Contains(enemy))
+            // If cannot remove enemy from the list of active enemies, then the enemy has already been returned.
+            if (!_activeEnemies.Remove(enemy))
                 return;
 
-            _enemyPool.Release(enemy);
+            enemy.Release();
 
             if (_activeEnemies.Count == 0)
             {
@@ -108,9 +117,11 @@ namespace ArcadeShooter.Enemies
         {
             var enemies = _activeEnemies.ToArray();
 
+            _activeEnemies.Clear();
+
             foreach (var enemy in enemies)
             {
-                _enemyPool.Release((Enemy)enemy);
+                enemy.Release();
             }
         }
 

@@ -58,10 +58,10 @@ namespace ArcadeShooter.Projectiles
 
         // Allows derived projectiles to reset their own state.
         // This is an optional method for derived projectiles.
-        // For example, your homing projectile might need to reset its current target whenever it is reused.
+        // For example, homing projectiles might need to reset their current target whenever they are reused.
         protected virtual void OnResetForReuse()
         {
-
+            
         }
 
 

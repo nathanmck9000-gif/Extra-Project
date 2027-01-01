@@ -1,7 +1,8 @@
 using ArcadeShooter.Contracts.Combat;
-using ArcadeShooter.Contracts.Player;
 using ArcadeShooter.Contracts.Enemies;
+using ArcadeShooter.Contracts.Player;
 using ArcadeShooter.Infrastructure.DependencyInjection;
+using System;
 using UnityEngine;
 
 namespace ArcadeShooter.Enemies
@@ -23,6 +24,12 @@ namespace ArcadeShooter.Enemies
         private float MoveSpeed => _stats.MoveSpeed;
 
         public int HP { get; private set; }
+
+        // This is a C# delegate that holds a reference to a method
+        // projectiles will call "_returnToPool(this)"
+        private Action<Enemy> _returnToPool;
+
+        protected bool _isReleased = true;
 
 
         public void Initialize()
@@ -47,7 +54,6 @@ namespace ArcadeShooter.Enemies
 
         public void DestroyEnemy()
         {
-            HP = _stats.Health;
             _enemySpawner.ReturnEnemyToPool(this);
         }
 
@@ -80,6 +86,56 @@ namespace ArcadeShooter.Enemies
         public Vector3 GetPosition()
         {
             return transform.position;
+        }
+
+
+        public Transform GetTransform()
+        {
+            return transform;
+        }
+
+
+        // The pool assigns this callback when creating an enemy.
+        internal void SetReturnToPool(Action<Enemy> returnToPool)
+        {
+            _returnToPool = returnToPool
+                ?? throw new ArgumentNullException(nameof(returnToPool));
+        }
+
+
+        // Called whenever this enemy is retrieved from its pool.
+        internal void OnPoolGet()
+        {
+            _isReleased = false;
+
+            Initialize();
+
+            OnResetForReuse();
+        }
+
+
+        // Allows derived enemies to reset their own state.
+        // This is an optional method for derived enemies.
+        // For example, an exploding enemy might need to reset its explosion state whenever it is reused.
+        protected virtual void OnResetForReuse()
+        {
+
+        }
+
+
+        public void Release()
+        {
+            if (_isReleased)
+                return;
+
+            if (_returnToPool == null)
+            {
+                Debug.LogError($"{GetType().Name}: Cannot release projectile because it has no pool.", this);
+                return;
+            }
+
+            _isReleased = true;
+            _returnToPool(this);
         }
 
 

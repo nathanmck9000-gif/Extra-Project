@@ -6,6 +6,10 @@ namespace ArcadeShooter.Contracts.Enemies
 {
     public interface IEnemy
     {
-        public Vector3 GetPosition();
+        Vector3 GetPosition();
+
+        Transform GetTransform();
+
+        void Release();
     }
 }

@@ -2,11 +2,11 @@ using System;
 
 namespace ArcadeShooter.Contracts.Combat
 {
-    public interface IEnemyWaveSpawner
+    public interface IEnemySpawner
     {
         event Action OnAllEnemiesDefeated;
 
-        void SpawnWave(int enemyCount);
+        void SpawnEnemies(int amount);
 
         void ResetSpawner();
     }

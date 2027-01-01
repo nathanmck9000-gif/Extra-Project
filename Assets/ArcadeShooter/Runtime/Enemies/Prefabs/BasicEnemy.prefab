@@ -100,10 +100,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4048624329768014237}
   - component: {fileID: 8820112469085276574}
-  - component: {fileID: 7525271643272449714}
+  - component: {fileID: 2144056447378809515}
   - component: {fileID: 7958408278345514917}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: BasicEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -146,7 +146,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0.5, z: 0}
---- !u!114 &7525271643272449714
+--- !u!114 &2144056447378809515
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -155,9 +155,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1566810174366921303}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cb91b43796964f4b9de308713693c8c, type: 3}
+  m_Script: {fileID: 11500000, guid: 35d62890b40aeb6459dcb2f610fdc3da, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  m_EditorClassIdentifier: ArcadeShooter.Enemies::ArcadeShooter.Enemies.BasicEnemy
   _visual: {fileID: 4773507686299130003}
   _stats: {fileID: 11400000, guid: 05911fd607e20fa4a972744c791f63bc, type: 2}
 --- !u!54 &7958408278345514917

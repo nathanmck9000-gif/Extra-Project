@@ -47,7 +47,6 @@ namespace ArcadeShooter.Bootstrap
         [SerializeField] private Player.Player _playerPrefab;
         private Player.Player _player;
 
-        [SerializeField] private Enemy _enemyPrefab;
         [SerializeField] private EnemySpawnIndicator _enemySpawnIndicatorPrefab;
 
         [SerializeField] private LoadingScreen _loadingScreenPrefab;
@@ -75,6 +74,12 @@ namespace ArcadeShooter.Bootstrap
 
         [SerializeField] private Camera _mainCameraPrefab;
         private Camera _mainCamera;
+
+        [SerializeField] private BasicEnemy _basicEnemyPrefab;
+        private IEnemyPool _basicEnemyPool;
+
+        [SerializeField] private ChunkyEnemy _chunkyEnemyPrefab;
+        private IEnemyPool _chunkyEnemyPool;
 
         private List<IEnemy> _activeEnemies = new();
 
@@ -122,7 +127,7 @@ namespace ArcadeShooter.Bootstrap
         }
 
         [Provide]
-        public IEnemyWaveSpawner ProvideEnemyWaveSpawner()
+        public IEnemySpawner ProvideEnemyWaveSpawner()
         {
             return _enemySpawner;
         }
@@ -131,12 +136,6 @@ namespace ArcadeShooter.Bootstrap
         public Camera ProvideMainCamera()
         {
             return _mainCamera;
-        }
-
-        [Provide]
-        public GameObject ProvideEnemyPrefab()
-        {
-            return _enemyPrefab.gameObject;
         }
 
         [Provide]
@@ -168,24 +167,6 @@ namespace ArcadeShooter.Bootstrap
         {
             return _gameSessionCoordinator;
         }
-
-        //[Provide]
-        //public global::ArcadeShooter.Player.Player ProvidePlayer()
-        //{
-        //    return _player;
-        //}
-
-        //[Provide]
-        //public EventSystem ProvideEventSystem()
-        //{
-        //    return _eventSystem.GetComponent<EventSystem>();
-        //}
-
-        //[Provide]
-        //public Scene ProvideGameScene()
-        //{
-        //    return _gameScene;
-        //}
         #endregion
 
         #region Object Pool Settings
@@ -197,36 +178,6 @@ namespace ArcadeShooter.Bootstrap
 
         [Tooltip("The hardcap for the maximum number of objects that can be in the pool")]
         [SerializeField] private int _maxPoolSize = 100;
-
-
-        [Provide]
-        public IObjectPool<Enemy> ProvideEnemyObjectPool()
-        {
-            return new ObjectPool<Enemy>(
-                createFunc: () =>
-                {
-                    var enemy = Instantiate(_enemyPrefab);
-                    enemy.gameObject.SetActive(false);
-                    Injector.Instance.Inject(enemy);
-                    return enemy;
-                },
-                actionOnGet: enemy =>
-                {
-                    enemy.gameObject.SetActive(true);
-                    enemy.Initialize();
-                    _activeEnemies.Add(enemy);
-                },
-                actionOnRelease: enemy =>
-                {
-                    enemy.gameObject.SetActive(false);
-                    _activeEnemies.Remove(enemy);
-                },
-                actionOnDestroy: enemy => Destroy(enemy.gameObject),
-                collectionCheck: _collectionCheck,
-                defaultCapacity: _defaultPoolSize,
-                maxSize: _maxPoolSize
-            );
-        }
 
 
         [Provide]
@@ -323,11 +274,12 @@ namespace ArcadeShooter.Bootstrap
         private void ValidatePrefabReferences()
         {
             Require(_playerPrefab, nameof(_playerPrefab));
-            Require(_basicProjectilePrefab, nameof(_basicProjectilePrefab));
 
+            Require(_basicEnemyPrefab, nameof(_basicEnemyPrefab));
+            Require(_chunkyEnemyPrefab, nameof(_chunkyEnemyPrefab));
             Require(_enemySpawnerPrefab, nameof(_enemySpawnerPrefab));
-            Require(_enemyPrefab, nameof(_enemyPrefab));
             Require(_enemySpawnIndicatorPrefab, nameof(_enemySpawnIndicatorPrefab));
+
             Require(_levelManagerPrefab, nameof(_levelManagerPrefab));
 
             Require(_basicProjectilePrefab, nameof(_basicProjectilePrefab));
@@ -377,6 +329,9 @@ namespace ArcadeShooter.Bootstrap
 
             _basicProjectilePool = ProjectilePoolFactory.CreatePool(_basicProjectilePrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
             _homingProjectilePool = ProjectilePoolFactory.CreatePool(_homingProjectilePrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+
+            _basicEnemyPool = EnemyPoolFactory.CreatePool(_basicEnemyPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+            _chunkyEnemyPool = EnemyPoolFactory.CreatePool(_chunkyEnemyPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
 
             _enemySpawner = Instantiate(_enemySpawnerPrefab);
             _enemySpawner.gameObject.SetActive(false);
@@ -468,7 +423,8 @@ namespace ArcadeShooter.Bootstrap
             _musicManager.Initialize();
             _levelManager.Initialize();
 
-            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager, _basicProjectilePool, _homingProjectilePool);
+            _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager,
+                                                _basicProjectilePool, _homingProjectilePool, _basicEnemyPool, _chunkyEnemyPool);
 
             _uIManager.Initialize();
         }

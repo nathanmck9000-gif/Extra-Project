@@ -19,17 +19,11 @@ namespace ArcadeShooter.Projectiles
 
             _pool = new ObjectPool<T>(
                 createFunc: CreatePooledProjectile,
-
                 actionOnGet: OnPoolGet,
-
                 actionOnRelease: OnPoolRelease,
-
                 actionOnDestroy: OnPoolDestroy,
-
                 collectionCheck: collectionCheck,
-
                 defaultCapacity: defaultCapacity,
-
                 maxSize: maxSize
             );
         }
