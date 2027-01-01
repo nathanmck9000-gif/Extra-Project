@@ -15,7 +15,6 @@ using ArcadeShooter.UI;
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 
 namespace ArcadeShooter.Bootstrap
@@ -37,7 +36,7 @@ namespace ArcadeShooter.Bootstrap
         }
 
         private GameSessionCoordinator _gameSessionCoordinator;
-        private ProjectileShooter _projectileLauncher;
+        private ProjectileShooter _projectileShooter;
 
         [SerializeField] private bool _logStartupPhases = true;
         public StartupPhase CurrentStartupPhase { get; private set; }
@@ -46,8 +45,6 @@ namespace ArcadeShooter.Bootstrap
 
         [SerializeField] private Player.Player _playerPrefab;
         private Player.Player _player;
-
-        [SerializeField] private EnemySpawnIndicator _enemySpawnIndicatorPrefab;
 
         [SerializeField] private LoadingScreen _loadingScreenPrefab;
         private LoadingScreen _loadingScreen;
@@ -80,6 +77,15 @@ namespace ArcadeShooter.Bootstrap
 
         [SerializeField] private ChunkyEnemy _chunkyEnemyPrefab;
         private IEnemyPool _chunkyEnemyPool;
+
+        [SerializeField] private EnemySpawnIndicator _basicEnemySpawnIndicatorPrefab;
+        private IEnemySpawnIndicatorPool _basicEnemySpawnIndicatorPool;
+
+        [SerializeField] private EnemySpawnIndicator _chunkyEnemySpawnIndicatorPrefab;
+        private IEnemySpawnIndicatorPool _chunkyEnemySpawnIndicatorPool;
+
+        private IEnemySpawnConfiguration _basicEnemySpawnConfig;
+        private IEnemySpawnConfiguration _chunkyEnemySpawnConfig;
 
         private List<IEnemy> _activeEnemies = new();
 
@@ -121,9 +127,9 @@ namespace ArcadeShooter.Bootstrap
         }
 
         [Provide]
-        public IProjectileShooter ProvideProjectileLauncher()
+        public IProjectileShooter ProvideProjectileShooter()
         {
-            return _projectileLauncher;
+            return _projectileShooter;
         }
 
         [Provide]
@@ -178,34 +184,6 @@ namespace ArcadeShooter.Bootstrap
 
         [Tooltip("The hardcap for the maximum number of objects that can be in the pool")]
         [SerializeField] private int _maxPoolSize = 100;
-
-
-        [Provide]
-        public IObjectPool<EnemySpawnIndicator> ProvideEnemySpawnIndicatorObjectPool()
-        {
-            return new ObjectPool<EnemySpawnIndicator>(
-                createFunc: () =>
-                {
-                    var indicator = Instantiate(_enemySpawnIndicatorPrefab);
-                    indicator.gameObject.SetActive(false);
-                    Injector.Instance.Inject(indicator);
-                    return indicator;
-                },
-                actionOnGet: indicator =>
-                {
-                    indicator.gameObject.SetActive(true);
-                    indicator.ResetIndicator();
-                },
-                actionOnRelease: indicator =>
-                {
-                    indicator.gameObject.SetActive(false);
-                },
-                actionOnDestroy: indicator => Destroy(indicator.gameObject),
-                collectionCheck: _collectionCheck,
-                defaultCapacity: _defaultPoolSize,
-                maxSize: _maxPoolSize
-            );
-        }
         #endregion
 
 
@@ -277,8 +255,9 @@ namespace ArcadeShooter.Bootstrap
 
             Require(_basicEnemyPrefab, nameof(_basicEnemyPrefab));
             Require(_chunkyEnemyPrefab, nameof(_chunkyEnemyPrefab));
+            Require(_basicEnemySpawnIndicatorPrefab, nameof(_basicEnemySpawnIndicatorPrefab));
+            Require(_chunkyEnemySpawnIndicatorPrefab, nameof(_chunkyEnemySpawnIndicatorPrefab));
             Require(_enemySpawnerPrefab, nameof(_enemySpawnerPrefab));
-            Require(_enemySpawnIndicatorPrefab, nameof(_enemySpawnIndicatorPrefab));
 
             Require(_levelManagerPrefab, nameof(_levelManagerPrefab));
 
@@ -294,7 +273,8 @@ namespace ArcadeShooter.Bootstrap
 
         private static void Require(Object value, string fieldName)
         {
-            if (value == null) throw new System.InvalidOperationException($"Required reference '{fieldName}' is not assigned.");
+            if (value == null)
+                throw new System.InvalidOperationException($"Required reference '{fieldName}' is not assigned.");
         }
 
 
@@ -316,7 +296,7 @@ namespace ArcadeShooter.Bootstrap
         private void InitializeServices()
         {
             InputManager.Initialize();
-            _projectileLauncher = new ProjectileShooter();
+            _projectileShooter = new ProjectileShooter();
         }
 
 
@@ -332,6 +312,12 @@ namespace ArcadeShooter.Bootstrap
 
             _basicEnemyPool = EnemyPoolFactory.CreatePool(_basicEnemyPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
             _chunkyEnemyPool = EnemyPoolFactory.CreatePool(_chunkyEnemyPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+
+            _basicEnemySpawnIndicatorPool = EnemySpawnIndicatorPoolFactory.CreatePool(_basicEnemySpawnIndicatorPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+            _chunkyEnemySpawnIndicatorPool = EnemySpawnIndicatorPoolFactory.CreatePool(_chunkyEnemySpawnIndicatorPrefab, _collectionCheck, _defaultPoolSize, _maxPoolSize);
+
+            _basicEnemySpawnConfig = new EnemySpawnConfiguration(_basicEnemyPool, _basicEnemySpawnIndicatorPool);
+            _chunkyEnemySpawnConfig = new EnemySpawnConfiguration(_chunkyEnemyPool, _chunkyEnemySpawnIndicatorPool);
 
             _enemySpawner = Instantiate(_enemySpawnerPrefab);
             _enemySpawner.gameObject.SetActive(false);
@@ -421,10 +407,10 @@ namespace ArcadeShooter.Bootstrap
         {
             _soundFXManager.Initialize();
             _musicManager.Initialize();
-            _levelManager.Initialize(_basicEnemyPool, _chunkyEnemyPool);
+            _levelManager.Initialize(_basicEnemySpawnConfig, _chunkyEnemySpawnConfig);
 
             _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager,
-                                                _basicProjectilePool, _homingProjectilePool, _basicEnemyPool, _chunkyEnemyPool);
+                                                _basicProjectilePool, _homingProjectilePool);
 
             _uIManager.Initialize();
         }

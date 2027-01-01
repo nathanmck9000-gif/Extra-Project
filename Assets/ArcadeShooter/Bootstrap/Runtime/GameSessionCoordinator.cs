@@ -21,9 +21,6 @@ namespace ArcadeShooter.Bootstrap
         private IProjectilePool _basicProjectilePool;
         private IProjectilePool _homingProjectilePool;
 
-        private IEnemyPool _basicEnemyPool;
-        private IEnemyPool _chunkyEnemyPool;
-
         private Player.Player _player;
         private EnemySpawner _enemySpawner;
         private LevelManager _levelManager;
@@ -32,8 +29,7 @@ namespace ArcadeShooter.Bootstrap
 
 
         public void Initialize(Player.Player player, EnemySpawner enemySpawner, LevelManager levelManager,
-            MenuManager menuManager, IProjectilePool basicProjectilePool, IProjectilePool homingProjectilePool,
-            IEnemyPool basicEnemyPool, IEnemyPool chunkyEnemyPool)
+            MenuManager menuManager, IProjectilePool basicProjectilePool, IProjectilePool homingProjectilePool)
         {
             if (_initialized)
                 return;
@@ -65,16 +61,6 @@ namespace ArcadeShooter.Bootstrap
 
             _homingProjectilePool = homingProjectilePool;
 
-            if (basicEnemyPool == null)
-                throw new ArgumentNullException(nameof(basicEnemyPool));
-
-            _basicEnemyPool = basicEnemyPool;
-
-            if (chunkyEnemyPool == null)
-                throw new ArgumentNullException(nameof(chunkyEnemyPool));
-
-            _chunkyEnemyPool = chunkyEnemyPool;
-
 
             _levelManager.OnGameOver += HandleGameOver;
             _initialized = true;
@@ -105,7 +91,6 @@ namespace ArcadeShooter.Bootstrap
             _levelManager.gameObject.SetActive(true);
 
             _player.Initialize(_basicProjectilePool, _homingProjectilePool);
-            _enemySpawner.Initialize(_basicEnemyPool, _chunkyEnemyPool);
             _menuManager.CloseAllMenus();
             _levelManager.BeginGame();
         }

@@ -21,12 +21,10 @@ namespace ArcadeShooter.Enemies
         [SerializeField]
         private EnemyStats _stats;
 
-        private float MoveSpeed => _stats.MoveSpeed;
-
         public int HP { get; private set; }
 
         // This is a C# delegate that holds a reference to a method
-        // projectiles will call "_returnToPool(this)"
+        // enemies will call "_returnToPool(this)"
         private Action<Enemy> _returnToPool;
 
         protected bool _isReleased = true;
@@ -48,7 +46,7 @@ namespace ArcadeShooter.Enemies
         {
             Vector3 lookAtPosition = new(_player.GetPosition().x, 0.5f, _player.GetPosition().z);
             _visual.LookAt(lookAtPosition);
-            transform.Translate(Time.deltaTime * MoveSpeed * DirectionToPlayer());
+            transform.Translate(Time.deltaTime * _stats.MoveSpeed * DirectionToPlayer());
         }
 
 
@@ -79,7 +77,7 @@ namespace ArcadeShooter.Enemies
 
         private void TakeKnockback(Vector3 knockbackDirection, float knockbackForce)
         {
-            transform.Translate(knockbackDirection * knockbackForce, Space.World);
+            transform.Translate(knockbackForce * _stats.KnockBackMultiplier * knockbackDirection, Space.World);
         }
 
 

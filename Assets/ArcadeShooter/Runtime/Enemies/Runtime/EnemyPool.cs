@@ -31,7 +31,7 @@ namespace ArcadeShooter.Enemies
 
         private T CreatePooledEnemy()
         {
-            var enemy = Object.Instantiate(_prefab);
+            T enemy = Object.Instantiate(_prefab);
 
             enemy.gameObject.SetActive(true);
 

@@ -15,9 +15,9 @@ namespace ArcadeShooter.GameFlow
         [Inject]
         private IPlayerCharacter _player;
 
-        private IEnemyPool _basicEnemyPool;
+        private IEnemySpawnConfiguration _basicEnemySpawnConfig;
 
-        private IEnemyPool _chunkyEnemyPool;
+        private IEnemySpawnConfiguration _chunkyEnemySpawnConfig;
 
         public event Action OnGameOver;
 
@@ -28,7 +28,7 @@ namespace ArcadeShooter.GameFlow
         public int CurrentLevel => _currentLevel;
 
 
-        public void Initialize(IEnemyPool basicEnemyPool, IEnemyPool chunkyEnemyPool)
+        public void Initialize(IEnemySpawnConfiguration basicEnemySpawnConfig, IEnemySpawnConfiguration chunkyEnemySpawnConfig)
         {
             if (_initialized)
                 return;
@@ -36,8 +36,12 @@ namespace ArcadeShooter.GameFlow
             if (_player == null || _enemySpawner == null)
                 throw new InvalidOperationException("LevelManager dependencies have not been injected.");
 
-            _basicEnemyPool = basicEnemyPool ?? throw new ArgumentNullException(nameof(basicEnemyPool));
-            _chunkyEnemyPool = chunkyEnemyPool ?? throw new ArgumentNullException(nameof(chunkyEnemyPool));
+            _basicEnemySpawnConfig = basicEnemySpawnConfig ??
+                throw new ArgumentNullException(nameof(basicEnemySpawnConfig));
+
+            _chunkyEnemySpawnConfig = chunkyEnemySpawnConfig ??
+                throw new ArgumentNullException(nameof(chunkyEnemySpawnConfig));
+
 
             _player.OnPlayerDied += GameOver;
             _enemySpawner.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
@@ -60,7 +64,18 @@ namespace ArcadeShooter.GameFlow
 
         private void StartNextLevel()
         {
-            _enemySpawner.SpawnEnemies(enemyType: _basicEnemyPool, amount: _currentLevel);
+            int randomNumber = UnityEngine.Random.Range(1, 6);
+
+            Debug.Log($"Random number generated: {randomNumber}");
+
+            if (_currentLevel > 2 && randomNumber == 1)
+            {
+                _enemySpawner.SpawnEnemies(config: _chunkyEnemySpawnConfig, amount: _currentLevel - 1);
+            }
+            else
+            {
+                _enemySpawner.SpawnEnemies(config: _basicEnemySpawnConfig, amount: _currentLevel);
+            }
         }
 
 

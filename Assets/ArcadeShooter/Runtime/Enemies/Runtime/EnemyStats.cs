@@ -12,5 +12,7 @@ namespace ArcadeShooter.Enemies
         public int Damage;
 
         public int Score;
+
+        public float KnockBackMultiplier;
     }
 }

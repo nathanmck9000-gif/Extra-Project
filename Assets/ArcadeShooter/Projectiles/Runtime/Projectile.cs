@@ -109,7 +109,9 @@ namespace ArcadeShooter.Projectiles
         {
             if (other.TryGetComponent<IProjectileTarget>(out var target))
             {
-                Vector3 knockbackDirection = target.GetPosition() - transform.position;
+                Vector3 knockbackDirection = target.GetPosition() + transform.forward;
+                knockbackDirection.y = 0f;
+                knockbackDirection.Normalize();
 
                 target.OnProjectileHit(Damage, knockbackDirection, KnockbackForce);
                 Release();

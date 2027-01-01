@@ -31,7 +31,7 @@ namespace ArcadeShooter.Projectiles
 
         private T CreatePooledProjectile()
         {
-            var projectile = Object.Instantiate(_prefab);
+            T projectile = Object.Instantiate(_prefab);
 
             projectile.gameObject.SetActive(false);
 

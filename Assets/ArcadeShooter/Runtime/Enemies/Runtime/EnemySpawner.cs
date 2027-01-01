@@ -16,27 +16,13 @@ namespace ArcadeShooter.Enemies
 
         public event System.Action OnAllEnemiesDefeated;
 
-        private IEnemyPool _basicEnemyPool;
-        private IEnemyPool _chunkyEnemyPool;
-
-        [Inject]
-        private IObjectPool<EnemySpawnIndicator> _indicatorPool;
-
         [Inject]
         private List<IEnemy> _activeEnemies;
 
-        private List<EnemySpawnIndicator> _activeIndicators = new();
+        private List<IEnemySpawnIndicator> _activeIndicators = new();
 
 
-
-        public void Initialize(IEnemyPool basicEnemyPool, IEnemyPool chunkyEnemyPool)
-        {
-            _basicEnemyPool = basicEnemyPool;
-            _chunkyEnemyPool = chunkyEnemyPool;
-        }
-
-
-        public void SpawnEnemies(IEnemyPool enemyType, int amount)
+        public void SpawnEnemies(IEnemySpawnConfiguration config, int amount)
         {
             // Stop any existing spawning coroutine.
             if (_spawnEnemiesCoroutine != null)
@@ -47,17 +33,17 @@ namespace ArcadeShooter.Enemies
 
             List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
 
-            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(enemyType, spawnPositions));
+            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(config, spawnPositions));
         }
 
 
-        private IEnumerator SpawnEnemiesCoroutine(IEnemyPool enemyPool, List<Vector3> spawnPositions)
+        private IEnumerator SpawnEnemiesCoroutine(IEnemySpawnConfiguration config, List<Vector3> spawnPositions)
         {
             foreach (Vector3 position in spawnPositions)
             {
-                var indicator = _indicatorPool.Get();
+                var indicator = config.SpawnIndicatorPool.Get();
 
-                indicator.transform.SetPositionAndRotation(position, Quaternion.identity);
+                indicator.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
 
                 _activeIndicators.Add(indicator);
             }
@@ -67,7 +53,7 @@ namespace ArcadeShooter.Enemies
 
             foreach (Vector3 position in spawnPositions)
             {
-                var enemy = enemyPool.Get();
+                var enemy = config.EnemyPool.Get();
 
                 enemy.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
 
@@ -118,11 +104,13 @@ namespace ArcadeShooter.Enemies
         }
 
 
-        public void ReturnIndicatorToPool(EnemySpawnIndicator indicator)
+        public void ReturnIndicatorToPool(IEnemySpawnIndicator indicator)
         {
-            _activeIndicators.Remove(indicator);
+            // If cannot remove enemy from the list of active enemies, then the enemy has already been returned.
+            if (!_activeIndicators.Remove(indicator))
+                return;
 
-            _indicatorPool.Release(indicator);
+            indicator.Release();
         }
 
 
