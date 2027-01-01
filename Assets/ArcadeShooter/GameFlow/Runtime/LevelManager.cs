@@ -1,4 +1,5 @@
 using ArcadeShooter.Contracts.Player;
+using ArcadeShooter.Contracts.Enemies;
 using ArcadeShooter.Contracts.Combat;
 using ArcadeShooter.Infrastructure.DependencyInjection;
 using System;
@@ -9,10 +10,14 @@ namespace ArcadeShooter.GameFlow
     public class LevelManager : MonoBehaviour
     {
         [Inject]
-        private IEnemySpawner _enemyWaveSpawner;
+        private IEnemySpawner _enemySpawner;
 
         [Inject]
         private IPlayerCharacter _player;
+
+        private IEnemyPool _basicEnemyPool;
+
+        private IEnemyPool _chunkyEnemyPool;
 
         public event Action OnGameOver;
 
@@ -23,16 +28,19 @@ namespace ArcadeShooter.GameFlow
         public int CurrentLevel => _currentLevel;
 
 
-        public void Initialize()
+        public void Initialize(IEnemyPool basicEnemyPool, IEnemyPool chunkyEnemyPool)
         {
             if (_initialized)
                 return;
 
-            if (_player == null || _enemyWaveSpawner == null)
+            if (_player == null || _enemySpawner == null)
                 throw new InvalidOperationException("LevelManager dependencies have not been injected.");
 
+            _basicEnemyPool = basicEnemyPool ?? throw new ArgumentNullException(nameof(basicEnemyPool));
+            _chunkyEnemyPool = chunkyEnemyPool ?? throw new ArgumentNullException(nameof(chunkyEnemyPool));
+
             _player.OnPlayerDied += GameOver;
-            _enemyWaveSpawner.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
+            _enemySpawner.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
             _initialized = true;
         }
 
@@ -45,14 +53,14 @@ namespace ArcadeShooter.GameFlow
             _currentLevel = 1;
             _isGameOver = false;
             _player.ResetForNewGame();
-            _enemyWaveSpawner.ResetSpawner();
+            _enemySpawner.ResetSpawner();
             StartNextLevel();
         }
 
 
         private void StartNextLevel()
         {
-            _enemyWaveSpawner.SpawnEnemies(amount: _currentLevel);
+            _enemySpawner.SpawnEnemies(enemyType: _basicEnemyPool, amount: _currentLevel);
         }
 
 
@@ -87,8 +95,8 @@ namespace ArcadeShooter.GameFlow
             if (_player != null)
                 _player.OnPlayerDied -= GameOver;
 
-            if (_enemyWaveSpawner != null)
-                _enemyWaveSpawner.OnAllEnemiesDefeated -= OnAllEnemiesDefeated;
+            if (_enemySpawner != null)
+                _enemySpawner.OnAllEnemiesDefeated -= OnAllEnemiesDefeated;
         }
     }
 }

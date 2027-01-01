@@ -36,13 +36,7 @@ namespace ArcadeShooter.Enemies
         }
 
 
-        public void SpawnEnemies(int amount)
-        {
-            SpawnEnemiesAtRandomStartPositions(amount);
-        }
-
-
-        private void SpawnEnemiesAtRandomStartPositions(int amount)
+        public void SpawnEnemies(IEnemyPool enemyType, int amount)
         {
             // Stop any existing spawning coroutine.
             if (_spawnEnemiesCoroutine != null)
@@ -53,11 +47,11 @@ namespace ArcadeShooter.Enemies
 
             List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
 
-            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(spawnPositions));
+            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(enemyType, spawnPositions));
         }
 
 
-        private IEnumerator SpawnEnemiesCoroutine(List<Vector3> spawnPositions)
+        private IEnumerator SpawnEnemiesCoroutine(IEnemyPool enemyPool, List<Vector3> spawnPositions)
         {
             foreach (Vector3 position in spawnPositions)
             {
@@ -73,7 +67,7 @@ namespace ArcadeShooter.Enemies
 
             foreach (Vector3 position in spawnPositions)
             {
-                var enemy = _basicEnemyPool.Get();
+                var enemy = enemyPool.Get();
 
                 enemy.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
 
@@ -117,11 +111,9 @@ namespace ArcadeShooter.Enemies
         {
             var enemies = _activeEnemies.ToArray();
 
-            _activeEnemies.Clear();
-
             foreach (var enemy in enemies)
             {
-                enemy.Release();
+                ReturnEnemyToPool(enemy);
             }
         }
 

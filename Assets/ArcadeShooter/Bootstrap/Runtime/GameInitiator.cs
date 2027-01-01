@@ -421,7 +421,7 @@ namespace ArcadeShooter.Bootstrap
         {
             _soundFXManager.Initialize();
             _musicManager.Initialize();
-            _levelManager.Initialize();
+            _levelManager.Initialize(_basicEnemyPool, _chunkyEnemyPool);
 
             _gameSessionCoordinator.Initialize(_player, _enemySpawner, _levelManager, _uIManager.MenuManager,
                                                 _basicProjectilePool, _homingProjectilePool, _basicEnemyPool, _chunkyEnemyPool);

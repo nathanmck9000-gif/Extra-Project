@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 
 namespace ArcadeShooter.Contracts.Enemies
