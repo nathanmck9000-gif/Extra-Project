@@ -1,7 +1,7 @@
 using ArcadeShooter.Contracts.Player;
 using ArcadeShooter.Contracts.Input;
 using ArcadeShooter.Contracts.Combat;
-using ArcadeShooter.Contracts.Audio;
+using ArcadeShooter.Audio;
 using ArcadeShooter.Infrastructure.DependencyInjection;
 using System;
 using System.Collections;
@@ -30,9 +30,6 @@ namespace ArcadeShooter.Player
 
         [Inject]
         private IPlayerInput _playerInput;
-
-        [Inject]
-        private ISoundEffectPlayer _soundEffectPlayer;
 
         [Inject]
         private IProjectileShooter _projectileShooter;
@@ -246,7 +243,7 @@ namespace ArcadeShooter.Player
 
             _projectileShooter.ShootProjectile(_currentProjectilePool, spawnPosition, spawnRotation);
 
-            _soundEffectPlayer.PlaySoundFXClip(_playerStats.ShootSoundFX, transform.position, _playerStats.ShootSoundVolume);
+            SoundFXManager.Instance.PlaySoundFXClip(_playerStats.ShootSoundFX, transform.position, _playerStats.ShootSoundVolume);
         }
 
 
@@ -263,7 +260,7 @@ namespace ArcadeShooter.Player
                 OnPlayerDied?.Invoke();
 
 
-            _soundEffectPlayer.PlaySoundFXClip(_playerStats.HurtSoundFX, transform.position, _playerStats.HurtSoundVolume);
+            SoundFXManager.Instance.PlaySoundFXClip(_playerStats.HurtSoundFX, transform.position, _playerStats.HurtSoundVolume);
 
             _elapsedSeconds = 0f;
             _secondsSinceLastFlash = 0f;

@@ -16,9 +16,10 @@ namespace ArcadeShooter.Infrastructure.DependencyInjection
     public interface IDependencyProvider { }
 
 
-    [DefaultExecutionOrder(-1000)]
-    public class Injector : Singleton<Injector>
+    public class Injector : MonoBehaviour
     {
+        public static Injector Instance { get; private set; }
+
         [SerializeField] private bool _showDebugMessages = false;
 
         private const BindingFlags k_bindingFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -26,9 +27,19 @@ namespace ArcadeShooter.Infrastructure.DependencyInjection
         private readonly Dictionary<Type, object> _registry = new();
 
 
-        protected override void Awake()
+        public void Initialize()
         {
-            base.Awake();
+            if (!Application.isPlaying)
+                return;
+
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
 
 

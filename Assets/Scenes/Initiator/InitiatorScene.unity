@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameInitiator
   _logStartupPhases: 0
   _playerPrefab: {fileID: 5405659248990893296, guid: c5df0800921f4c146a5ff68f86596071, type: 3}
+  _injectorPrefab: {fileID: 3351505862442947085, guid: c3ee02190433af441828dda7e5090ad3, type: 3}
   _loadingScreenPrefab: {fileID: 2411418968017537735, guid: 3a908942bccefb74e9f84dd4967a6313, type: 3}
   _basicProjectilePrefab: {fileID: 5465591850971790730, guid: 16cbfb939b3a74d49b718fc3d1c62032, type: 3}
   _homingProjectilePrefab: {fileID: 5854247735284180523, guid: aac69dbe9512a3345aa515834fa9da55, type: 3}

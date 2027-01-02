@@ -25,6 +25,7 @@ namespace ArcadeShooter.Bootstrap
         public enum StartupPhase
         {
             NotStarted,
+            CreatingDependencyInjectionContainer,
             InitializingServices,
             CreatingRuntimeObjects,
             LoadingScenes,
@@ -45,6 +46,9 @@ namespace ArcadeShooter.Bootstrap
 
         [SerializeField] private Player.Player _playerPrefab;
         private Player.Player _player;
+
+        [SerializeField] private Injector _injectorPrefab;
+        private Injector _injector;
 
         [SerializeField] private LoadingScreen _loadingScreenPrefab;
         private LoadingScreen _loadingScreen;
@@ -204,6 +208,9 @@ namespace ArcadeShooter.Bootstrap
                 //using var loadingScreenDisposable = new ShowLoadingScreenDisposable(_loadingScreen);
                 //loadingScreenDisposable.SetLoadingBarPercent(0.2f);
 
+                SetStartupPhase(StartupPhase.CreatingDependencyInjectionContainer);
+                CreateDependencyInjectionContainer();
+
                 SetStartupPhase(StartupPhase.CreatingRuntimeObjects);
                 CreateRuntimeObjects();
                 ValidateCreatedObjects();
@@ -251,6 +258,8 @@ namespace ArcadeShooter.Bootstrap
 
         private void ValidatePrefabReferences()
         {
+            Require(_injectorPrefab, nameof(_injectorPrefab));
+
             Require(_playerPrefab, nameof(_playerPrefab));
 
             Require(_basicEnemyPrefab, nameof(_basicEnemyPrefab));
@@ -300,6 +309,15 @@ namespace ArcadeShooter.Bootstrap
         }
 
 
+        private void CreateDependencyInjectionContainer()
+        {
+            _injector = Instantiate(_injectorPrefab);
+
+            _injector.Initialize();
+        }
+
+
+
         private void CreateRuntimeObjects()
         {
             _mainCamera = Instantiate(_mainCameraPrefab);
@@ -335,6 +353,7 @@ namespace ArcadeShooter.Bootstrap
 
         private void ValidateCreatedObjects()
         {
+            Require(_injector, nameof(_injector));
             Require(_player, nameof(_player));
             Require(_enemySpawner, nameof(_enemySpawner));
             Require(_levelManager, nameof(_levelManager));

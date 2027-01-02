@@ -13,14 +13,17 @@ namespace ArcadeShooter.Audio
 
         public void Initialize()
         {
+            if (!Application.isPlaying)
+                return;
+
             if (Instance != null && Instance != this)
             {
-                Debug.LogWarning("Multiple SoundFXManagers detected.");
                 Destroy(gameObject);
                 return;
             }
 
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
 
 
@@ -43,13 +46,6 @@ namespace ArcadeShooter.Audio
 
             // Destroy the GameObject after the clip has finished playing
             Destroy(audioSource.gameObject, audioClip.length);
-        }
-
-
-        public void OnDestroy()
-        {
-            if (Instance == this)
-                Instance = null;
         }
     }
 }

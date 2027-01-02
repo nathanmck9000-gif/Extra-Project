@@ -4,26 +4,22 @@ namespace ArcadeShooter.Audio
 {
     public class MusicManager : MonoBehaviour
     {
-        public static MusicManager Instance;
+        public static MusicManager Instance { get; private set; }
 
 
         public void Initialize()
         {
+            if (!Application.isPlaying)
+                return;
+
             if (Instance != null && Instance != this)
             {
-                Debug.LogWarning("Multiple MusicManagers detected.");
                 Destroy(gameObject);
                 return;
             }
 
             Instance = this;
-        }
-
-
-        public void OnDestroy()
-        {
-            if (Instance == this)
-                Instance = null;
+            DontDestroyOnLoad(gameObject);
         }
     }
 }
