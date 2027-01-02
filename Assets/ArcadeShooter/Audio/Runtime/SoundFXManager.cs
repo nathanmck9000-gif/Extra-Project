@@ -44,5 +44,12 @@ namespace ArcadeShooter.Audio
             // Destroy the GameObject after the clip has finished playing
             Destroy(audioSource.gameObject, audioClip.length);
         }
+
+
+        public void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
+        }
     }
 }

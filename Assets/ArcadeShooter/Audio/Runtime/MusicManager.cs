@@ -18,5 +18,12 @@ namespace ArcadeShooter.Audio
 
             Instance = this;
         }
+
+
+        public void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
+        }
     }
 }
