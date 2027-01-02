@@ -4,7 +4,7 @@ using ArcadeShooter.Infrastructure.DependencyInjection;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
+using UnityEngine.UIElements;
 
 namespace ArcadeShooter.Enemies
 {
@@ -22,7 +22,7 @@ namespace ArcadeShooter.Enemies
         private List<IEnemySpawnIndicator> _activeIndicators = new();
 
 
-        public void SpawnEnemies(IEnemySpawnConfiguration config, int amount)
+        public void SpawnEnemies(List<IEnemySpawnConfiguration> listOfEnemiesToSpawn)
         {
             // Stop any existing spawning coroutine.
             if (_spawnEnemiesCoroutine != null)
@@ -31,17 +31,18 @@ namespace ArcadeShooter.Enemies
                 _spawnEnemiesCoroutine = null;
             }
 
-            List<Vector3> spawnPositions = GetRandomSpawnPositions(amount);
-
-            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(config, spawnPositions));
+            _spawnEnemiesCoroutine = StartCoroutine(SpawnEnemiesCoroutine(listOfEnemiesToSpawn));
         }
 
 
-        private IEnumerator SpawnEnemiesCoroutine(IEnemySpawnConfiguration config, List<Vector3> spawnPositions)
+        private IEnumerator SpawnEnemiesCoroutine(List<IEnemySpawnConfiguration> listOfEnemiesToSpawn)
         {
+            List<Vector3> spawnPositions = GetRandomSpawnPositions(listOfEnemiesToSpawn.Count);
+
+
             foreach (Vector3 position in spawnPositions)
             {
-                var indicator = config.SpawnIndicatorPool.Get();
+                var indicator = listOfEnemiesToSpawn[spawnPositions.IndexOf(position)].SpawnIndicatorPool.Get();
 
                 indicator.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
 
@@ -53,7 +54,7 @@ namespace ArcadeShooter.Enemies
 
             foreach (Vector3 position in spawnPositions)
             {
-                var enemy = config.EnemyPool.Get();
+                var enemy = listOfEnemiesToSpawn[spawnPositions.IndexOf(position)].EnemyPool.Get();
 
                 enemy.GetTransform().SetPositionAndRotation(position, Quaternion.identity);
 

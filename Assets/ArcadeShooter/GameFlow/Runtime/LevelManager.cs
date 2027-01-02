@@ -3,6 +3,7 @@ using ArcadeShooter.Contracts.Enemies;
 using ArcadeShooter.Contracts.Combat;
 using ArcadeShooter.Infrastructure.DependencyInjection;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArcadeShooter.GameFlow
@@ -18,6 +19,8 @@ namespace ArcadeShooter.GameFlow
         private IEnemySpawnConfiguration _basicEnemySpawnConfig;
 
         private IEnemySpawnConfiguration _chunkyEnemySpawnConfig;
+
+        private List<IEnemySpawnConfiguration> _enemiesToSpawn = new();
 
         public event Action OnGameOver;
 
@@ -62,20 +65,31 @@ namespace ArcadeShooter.GameFlow
         }
 
 
+        private List<IEnemySpawnConfiguration> GetEnemiesForCurrentLevel()
+        {
+            _enemiesToSpawn.Clear();
+
+            for (int i = 0; i < _currentLevel; i++)
+            {
+                int randomNumber = UnityEngine.Random.Range(1, 4);
+
+                if (_currentLevel > 2 && randomNumber == 1)
+                {
+                    _enemiesToSpawn.Add(_chunkyEnemySpawnConfig);
+                }
+                else
+                {
+                    _enemiesToSpawn.Add(_basicEnemySpawnConfig);
+                }
+            }
+
+            return _enemiesToSpawn;
+        }
+
+
         private void StartNextLevel()
         {
-            int randomNumber = UnityEngine.Random.Range(1, 6);
-
-            Debug.Log($"Random number generated: {randomNumber}");
-
-            if (_currentLevel > 2 && randomNumber == 1)
-            {
-                _enemySpawner.SpawnEnemies(config: _chunkyEnemySpawnConfig, amount: _currentLevel - 1);
-            }
-            else
-            {
-                _enemySpawner.SpawnEnemies(config: _basicEnemySpawnConfig, amount: _currentLevel);
-            }
+            _enemySpawner.SpawnEnemies(listOfEnemiesToSpawn: GetEnemiesForCurrentLevel());
         }
 
 

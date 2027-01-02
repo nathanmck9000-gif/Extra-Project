@@ -16,3 +16,4 @@ MonoBehaviour:
   Health: 30
   Damage: 1
   Score: 100
+  KnockBackMultiplier: 1

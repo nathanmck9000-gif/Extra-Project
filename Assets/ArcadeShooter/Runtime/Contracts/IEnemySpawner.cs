@@ -1,5 +1,6 @@
 using ArcadeShooter.Contracts.Enemies;
 using System;
+using System.Collections.Generic;
 
 namespace ArcadeShooter.Contracts.Combat
 {
@@ -7,7 +8,7 @@ namespace ArcadeShooter.Contracts.Combat
     {
         event Action OnAllEnemiesDefeated;
 
-        void SpawnEnemies(IEnemySpawnConfiguration config, int amount);
+        void SpawnEnemies(List<IEnemySpawnConfiguration> listOfEnemiesToSpawn);
 
         void ResetSpawner();
     }
